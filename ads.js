@@ -16,7 +16,7 @@
 //  - Never sticky, never floating, never a pop-up / overlay.
 //  - If Google has no ad to show, the slot collapses to nothing.
 // ============================================================
-var ADSENSE_CLIENT = "ca-pub-2528882598466223";
+var ADSENSE_CLIENT = "ca-pub-1352650232032154";
 var ADSENSE_SLOT = "";   // still empty — fill after AdSense approval, when a Display ad unit exists. Banner stays hidden until then; the verification snippet lives in each page's <head>.
 
 // Owner's ad-content rule: NORMAL ads only — no 18+ / adult ads.

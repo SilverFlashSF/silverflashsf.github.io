@@ -83,6 +83,9 @@
   #timer.low { color:#ff8a7a; animation:pulse 1s infinite; }
   @keyframes pulse { 50% { transform:scale(1.12); } }
   #score-line { font-size:clamp(17px,4.5vw,23px); font-weight:800; }
+  #tilt-ind { font-size:14px; font-weight:800; color:#ffb3ab; font-variant-numeric:tabular-nums; min-width:58px; }
+  #tilt-ind.armed { color:#2ee6a8; }
+  #tilt-hint { text-align:center; color:#ffd166; font-size:14px; font-weight:600; min-height:20px; margin-top:6px; }
   #score-line .ok { color:#2ee6a8; } #score-line .sk { color:#ffb3ab; }
   #pause-btn { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.4); color:#fff;
     border-radius:12px; padding:8px 14px; font:800 16px 'Rubik',sans-serif; cursor:pointer; }
@@ -172,9 +175,9 @@
     <div style="text-align:center"><button type="button" class="toolbtn" id="calibrate-btn" style="background:#0b3d2e;color:#ffd166;border:none">◎ <span data-i18n="calibrate">Set this as upright</span></button></div>
     <div class="seg-label" data-i18n="sensitivity">Tilt sensitivity</div>
     <div class="seg" id="sens-seg">
-      <button type="button" data-deg="28" data-i18n="gentle">Gentle</button>
-      <button type="button" data-deg="36" class="on" data-i18n="normal">Normal</button>
-      <button type="button" data-deg="44" data-i18n="strong">Strong</button>
+      <button type="button" data-deg="26" data-i18n="gentle">Gentle</button>
+      <button type="button" data-deg="32" class="on" data-i18n="normal">Normal</button>
+      <button type="button" data-deg="40" data-i18n="strong">Strong</button>
     </div>
     <div class="seg-label" data-i18n="roundTime">Round time</div>
     <div class="seg" id="timer-seg">
@@ -199,6 +202,7 @@
 <section class="screen" id="screen-play" hidden>
   <div class="play-top">
     <div id="timer">60</div>
+    <div id="tilt-ind" title="tilt">● 0°</div>
     <div id="score-line"><span class="ok">✓ <span id="score-ok">0</span></span> &nbsp; <span class="sk">↷ <span id="score-skip">0</span></span></div>
     <button id="pause-btn" type="button">⏸</button>
   </div>
@@ -214,6 +218,7 @@
     <button id="btn-skip" type="button">⬇ <span data-i18n="skip">SKIP</span><small data-i18n="tiltDownSmall">tilt down</small></button>
     <button id="btn-correct" type="button">⬆ <span data-i18n="correct">CORRECT</span><small data-i18n="tiltUpSmall">tilt up</small></button>
   </div>
+  <div id="tilt-hint"></div>
 </section>
 
 <div id="flash" hidden><div class="big" id="flash-icon">✓</div><div class="word" id="flash-word">CORRECT</div></div>
@@ -269,7 +274,7 @@
       freshDeck:"All cards used — deck reshuffled fresh! 🎉",
       calibrate:"Set this as upright", sensitivity:"Tilt sensitivity",
       gentle:"Gentle", normal:"Normal", strong:"Strong", neutral:"neutral",
-      tiltUpSmall:"tilt up", tiltDownSmall:"tilt down", footer:"Who Am I? · Christmas Event 2026" },
+      tiltUpSmall:"tilt up", tiltDownSmall:"tilt down", tiltHint:"Tilt not detected — tap the buttons", footer:"Who Am I? · Christmas Event 2026" },
     my: { subtitle:"၂၀၂၆ ခရစ္စမတ် ပွဲတော် · ဒီဇင်ဘာ ၂၀", howline:"ဖုန်းကို နဖူးမှာ ကပ်ထားပါ။ သူငယ်ချင်းတွေက အရိပ်အမြွက် ပေးပါ။ ဖုန်းကို",
       up:"အပေါ်စောင်း = မှန်", down:"အောက်စောင်း = ကျော်", note:"↺ ပြန်မစမချင်း ကတ်တွေ မထပ်ပါဘူး။ မြန်မာအစားအစာ စာရင်းက တိုးလာဦးမှာပါ!",
       categories:"အမျိုးအစားများ", step1:"ဖုန်းကို နဖူးမှာ ကပ်ထားပါ၊ မျက်နှာပြင်က သူငယ်ချင်းတွေဘက်ကို လှည့်ထားပါ။",
@@ -284,11 +289,11 @@
       freshDeck:"ကတ်အားလုံး သုံးပြီးပြီ — အသစ်ပြန်မွှေလိုက်ပါပြီ! 🎉",
       calibrate:"ဒီအနေအထားကို မတ်တပ်အဖြစ် သတ်မှတ်ပါ", sensitivity:"စောင်းအာရုံခံနိုင်စွမ်း",
       gentle:"ပျော့", normal:"ပုံမှန်", strong:"ပြင်း", neutral:"အလယ်",
-      tiltUpSmall:"အပေါ်စောင်း", tiltDownSmall:"အောက်စောင်း", footer:"ငါ ဘယ်သူလဲ? · ၂၀၂၆ ခရစ္စမတ် ပွဲတော်" }
+      tiltUpSmall:"အပေါ်စောင်း", tiltDownSmall:"အောက်စောင်း", tiltHint:"စောင်းတာ မတွေ့ပါ — ခလုတ်တွေ နှိပ်ပါ", footer:"ငါ ဘယ်သူလဲ? · ၂၀၂၆ ခရစ္စမတ် ပွဲတော်" }
   };
   var lang = localStorage.getItem("whoami-lang") || "en";
   var soundOn = localStorage.getItem("whoami-sound") !== "off";
-  var reverseTilt = localStorage.getItem("whoami-reverse") === "on";
+  var reverseTilt = localStorage.getItem("whoami-reverse2") === "on";
   function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
   function $(id) { return document.getElementById(id); }
 
@@ -403,25 +408,32 @@
   var tiltSeen = false;
   var IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
                (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  var tiltDeg = parseInt(localStorage.getItem("whoami-tilt-deg2") || "36", 10);
+  var tiltDeg = parseInt(localStorage.getItem("whoami-tilt-deg3") || "32", 10);
   var tilt = { fz: 0, init: false, angle: 0, baseline: 0, delta: 0,
-               armed: false, neutralSince: 0, overDir: 0, overSince: 0 };
+               armed: false, neutralSince: 0, overDir: 0, overSince: 0,
+               samples: [], calibrating: false, notArmedSince: 0, lastEvent: 0 };
+  function clampBaseline(v) { return Math.max(-22, Math.min(22, v)); }
   function calibrateTilt() {
-    tilt.baseline = tilt.angle;
-    tilt.armed = false; tilt.neutralSince = 0; tilt.overDir = 0;
+    var now = Date.now();
+    var recent = tilt.samples.filter(function (x) { return now - x.t < 900; })
+                             .map(function (x) { return x.angle; }).sort(function (a, b) { return a - b; });
+    tilt.baseline = clampBaseline(recent.length ? recent[Math.floor(recent.length / 2)] : tilt.angle);
+    tilt.calibrating = false; tilt.samples = [];
+    tilt.armed = false; tilt.neutralSince = 0; tilt.overDir = 0; tilt.notArmedSince = now;
   }
   function onMotion(ev) {
     var a = ev.accelerationIncludingGravity;
     if (!a || a.x === null || a.z === null || a.z === undefined) return;
     var mag = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z);
     if (mag < 6.5 || mag > 13.5) return; // shake / free-fall / hard movement: ignore
-    tiltSeen = true; tiltState = "live";
+    tiltSeen = true; tiltState = "live"; tilt.lastEvent = Date.now();
     var z = a.z * (9.8 / mag) * (IS_IOS ? -1 : 1); // normalize, face-up = +9.8
     var dt = (ev.interval && ev.interval > 0) ? ev.interval : 16;
-    var alpha = Math.min(0.5, Math.max(0.05, dt / (dt + 140))); // low-pass ~140ms
+    var alpha = Math.min(0.5, Math.max(0.05, dt / (dt + 120))); // low-pass ~120ms
     if (!tilt.init) { tilt.fz = z; tilt.init = true; }
     else tilt.fz += alpha * (z - tilt.fz);
     tilt.angle = Math.asin(Math.max(-1, Math.min(1, tilt.fz / 9.8))) * 180 / Math.PI;
+    if (tilt.calibrating) { tilt.samples.push({ t: Date.now(), angle: tilt.angle }); if (tilt.samples.length > 200) tilt.samples.shift(); }
     var delta = tilt.angle - tilt.baseline;
     if (reverseTilt) delta = -delta;
     tilt.delta = delta;
@@ -429,21 +441,30 @@
     // slow drift correction while held near neutral during play
     if (playing && tilt.armed && Math.abs(delta) < 8)
       tilt.baseline += 0.002 * (tilt.angle - tilt.baseline);
-    // if calibration caught the phone mid-raise, ease baseline back so
-    // neutral can arm again instead of deadlocking
-    if (playing && !tilt.armed && Math.abs(delta) >= 13 && Math.abs(delta) < 26)
-      tilt.baseline += 0.01 * (tilt.angle - tilt.baseline);
+    // self-heal: if stuck unarmed (bad calibration), ease baseline toward
+    // the current held angle so neutral can arm again instead of deadlocking
+    if (playing && !tilt.armed) {
+      if (!tilt.notArmedSince) tilt.notArmedSince = now;
+      else if (now - tilt.notArmedSince > 1200 && Math.abs(delta) >= 13)
+        tilt.baseline += 0.02 * (tilt.angle - tilt.baseline);
+    } else tilt.notArmedSince = 0;
     if (Math.abs(delta) < 13) {
       if (!tilt.neutralSince) tilt.neutralSince = now;
       if (now - tilt.neutralSince >= 250) tilt.armed = true;
       tilt.overDir = 0;
     } else tilt.neutralSince = 0;
     updateTiltMeter(delta);
+    if (playing) {
+      var ind = $("tilt-ind");
+      ind.textContent = (tilt.armed ? "● " : "○ ") + Math.round(delta) + "°";
+      ind.className = tilt.armed ? "armed" : "";
+      ind.id = "tilt-ind";
+    }
     if (!playing || paused || lockInput || !tilt.armed) return;
     var dir = delta > tiltDeg ? 1 : delta < -tiltDeg ? -1 : 0;
     if (!dir) { tilt.overDir = 0; return; }
     if (tilt.overDir !== dir) { tilt.overDir = dir; tilt.overSince = now; return; }
-    if (now - tilt.overSince >= 280) { // held past threshold: fire once
+    if (now - tilt.overSince >= 220) { // held past threshold: fire once
       tilt.armed = false; tilt.overDir = 0; tilt.neutralSince = 0;
       answer(dir > 0); // tilt UP = correct, tilt DOWN = skip
     }
@@ -455,17 +476,22 @@
     else if (delta < -tiltDeg) { m.textContent = "⬇ " + t("skip") + " ↷ " + deg + "°"; m.className = "skip"; }
     else { m.textContent = t("tiltTry") + " (" + (deg > 0 ? "+" : "") + deg + "° " + t("neutral") + ")"; m.className = ""; }
   }
+  var tiltListenerAdded = false;
+  function addTiltListener() {
+    if (tiltListenerAdded) return; tiltListenerAdded = true;
+    window.addEventListener("devicemotion", onMotion);
+  }
   function initTilt() {
     if (typeof DeviceMotionEvent === "undefined") { tiltState = "unavailable"; return Promise.resolve(false); }
     if (typeof DeviceMotionEvent.requestPermission === "function") {
       if (tiltState === "live") return Promise.resolve(true);
       tiltState = "needs-permission";
       return DeviceMotionEvent.requestPermission().then(function (res) {
-        if (res === "granted") { window.addEventListener("devicemotion", onMotion); tiltState = "live"; return true; }
+        if (res === "granted") { addTiltListener(); tiltState = "live"; return true; }
         tiltState = "unavailable"; return false;
       }).catch(function () { tiltState = "unavailable"; return false; });
     }
-    window.addEventListener("devicemotion", onMotion);
+    addTiltListener();
     tiltState = "live";
     setTimeout(function () { if (!tiltSeen && tiltState === "live") tiltState = "unavailable"; refreshReadyNote(); }, 1500);
     return Promise.resolve(true);
@@ -507,7 +533,7 @@
   }
   $("reverse-btn").addEventListener("click", function () {
     reverseTilt = !reverseTilt;
-    localStorage.setItem("whoami-reverse", reverseTilt ? "on" : "off");
+    localStorage.setItem("whoami-reverse2", reverseTilt ? "on" : "off");
     tilt.armed = false; tilt.neutralSince = 0; updateReverseBtn();
   });
 
@@ -515,7 +541,7 @@
   $("sens-seg").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     tiltDeg = parseInt(b.getAttribute("data-deg"), 10);
-    localStorage.setItem("whoami-tilt-deg2", String(tiltDeg));
+    localStorage.setItem("whoami-tilt-deg3", String(tiltDeg));
     $("sens-seg").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
   });
   function syncSensSeg() {
@@ -613,6 +639,7 @@
     if (!deckReady) buildDeck();
     deckReady = false;
     results = []; updateScore();
+    tilt.calibrating = true; tilt.samples = [];
     show("screen-count");
     var n = 3; $("count-num").textContent = n; sndCount(false);
     var iv = setInterval(function () {
@@ -623,6 +650,10 @@
         playing = true; paused = false; lockInput = false; calibrateTilt();
         timeLeft = roundSeconds; updateTimer();
         show("screen-play"); showCard(); requestWake();
+        $("tilt-hint").textContent = "";
+        setTimeout(function () {
+          if (playing && Date.now() - tilt.lastEvent > 3000) $("tilt-hint").textContent = t("tiltHint");
+        }, 3500);
         clearInterval(timerInt);
         if (roundSeconds > 0) {
           var lastWhole = Math.ceil(timeLeft);

@@ -172,6 +172,8 @@
       <div class="tilt-down">⬇ <span data-i18n="tiltDown">Tilt DOWN = Skip</span> ↷</div>
     </div>
     <div id="tilt-meter"></div>
+    <div id="tilt-status" style="text-align:center;font-size:13.5px;color:#5a7267;min-height:19px"></div>
+    <button type="button" class="big-btn" id="enable-tilt-btn" hidden style="background:#ffd166;color:#0b3d2e">📱 <span data-i18n="enableTilt">Enable tilt</span></button>
     <div style="text-align:center"><button type="button" class="toolbtn" id="calibrate-btn" style="background:#0b3d2e;color:#ffd166;border:none">◎ <span data-i18n="calibrate">Set this as upright</span></button></div>
     <div class="seg-label" data-i18n="sensitivity">Tilt sensitivity</div>
     <div class="seg" id="sens-seg">
@@ -245,9 +247,9 @@
   </div>
 </div>
 
-<footer>🎅 <span data-i18n="footer">Who Am I? · Christmas Event 2026</span> · <a href="index.html">amhantone.me</a></footer>
+<footer>🎅 <span data-i18n="footer">Who Am I? · Christmas Event 2026</span> · <a href="index.html">amhantone.me</a> · v6</footer>
 
-<script src="whoami-data.js"></script>
+<script src="whoami-data.js?v=6"></script>
 <script>
 (function () {
   "use strict";
@@ -274,7 +276,10 @@
       freshDeck:"All cards used — deck reshuffled fresh! 🎉",
       calibrate:"Set this as upright", sensitivity:"Tilt sensitivity",
       gentle:"Gentle", normal:"Normal", strong:"Strong", neutral:"neutral",
-      tiltUpSmall:"tilt up", tiltDownSmall:"tilt down", tiltHint:"Tilt not detected — tap the buttons", footer:"Who Am I? · Christmas Event 2026" },
+      tiltUpSmall:"tilt up", tiltDownSmall:"tilt down", tiltHint:"Tilt not detected — tap the buttons", enableTilt:"Enable tilt",
+      sensorLive:"Sensor live ✓", sensorWait:"Checking sensor…",
+      sensorBlocked:"No sensor data — open this page in Safari (not inside another app)",
+      sensorDenied:"Motion access denied — in Safari tap AA → Website Settings → Motion & Orientation Access → Allow, then reload", footer:"Who Am I? · Christmas Event 2026" },
     my: { subtitle:"၂၀၂၆ ခရစ္စမတ် ပွဲတော် · ဒီဇင်ဘာ ၂၀", howline:"ဖုန်းကို နဖူးမှာ ကပ်ထားပါ။ သူငယ်ချင်းတွေက အရိပ်အမြွက် ပေးပါ။ ဖုန်းကို",
       up:"အပေါ်စောင်း = မှန်", down:"အောက်စောင်း = ကျော်", note:"↺ ပြန်မစမချင်း ကတ်တွေ မထပ်ပါဘူး။ မြန်မာအစားအစာ စာရင်းက တိုးလာဦးမှာပါ!",
       categories:"အမျိုးအစားများ", step1:"ဖုန်းကို နဖူးမှာ ကပ်ထားပါ၊ မျက်နှာပြင်က သူငယ်ချင်းတွေဘက်ကို လှည့်ထားပါ။",
@@ -289,7 +294,10 @@
       freshDeck:"ကတ်အားလုံး သုံးပြီးပြီ — အသစ်ပြန်မွှေလိုက်ပါပြီ! 🎉",
       calibrate:"ဒီအနေအထားကို မတ်တပ်အဖြစ် သတ်မှတ်ပါ", sensitivity:"စောင်းအာရုံခံနိုင်စွမ်း",
       gentle:"ပျော့", normal:"ပုံမှန်", strong:"ပြင်း", neutral:"အလယ်",
-      tiltUpSmall:"အပေါ်စောင်း", tiltDownSmall:"အောက်စောင်း", tiltHint:"စောင်းတာ မတွေ့ပါ — ခလုတ်တွေ နှိပ်ပါ", footer:"ငါ ဘယ်သူလဲ? · ၂၀၂၆ ခရစ္စမတ် ပွဲတော်" }
+      tiltUpSmall:"အပေါ်စောင်း", tiltDownSmall:"အောက်စောင်း", tiltHint:"စောင်းတာ မတွေ့ပါ — ခလုတ်တွေ နှိပ်ပါ", enableTilt:"စောင်းတာ ဖွင့်ပါ",
+      sensorLive:"အာရုံခံကိရိယာ အလုပ်လုပ်နေသည် ✓", sensorWait:"အာရုံခံကိရိယာ စစ်နေသည်…",
+      sensorBlocked:"အာရုံခံ အချက်အလက် မရပါ — ဒီစာမျက်နှာကို Safari မှာ ဖွင့်ပါ",
+      sensorDenied:"ခွင့်ပြုချက် ငြင်းထားသည် — Safari မှာ AA → Website Settings → Motion & Orientation Access → Allow လုပ်ပြီး ပြန်ဖွင့်ပါ", footer:"ငါ ဘယ်သူလဲ? · ၂၀၂၆ ခရစ္စမတ် ပွဲတော်" }
   };
   var lang = localStorage.getItem("whoami-lang") || "en";
   var soundOn = localStorage.getItem("whoami-sound") !== "off";
@@ -397,21 +405,23 @@
   });
 
   /* ---------- tilt ----------
-     iPhone Safari reports accelerationIncludingGravity with the OPPOSITE
-     z sign to the spec/Android (face-up = -9.8 on iPhone, +9.8 elsewhere),
-     so flip z on iOS or up/down fire reversed. On top of that: low-pass
-     smoothing, shake rejection, a calibrated "upright" baseline (captured
-     at the end of the countdown, phone on forehead), tilt must be held
-     ~180ms past the threshold, and the phone must return near neutral
-     before the next tilt can fire. */
-  var tiltState = "unknown"; // unknown | needs-permission | live | unavailable
-  var tiltSeen = false;
+     Two sensor sources, same angle: devicemotion (gravity z; iPhone Safari
+     reports it with the OPPOSITE sign, face-up = -9.8, so flip on iOS) and
+     deviceorientation (beta/gamma) as fallback — some in-app browsers
+     deliver one but not the other. iOS Safari gates both behind
+     requestPermission() inside a tap; in-app WebViews may expose neither
+     the permission API nor events, hence the status line + Safari hint.
+     Smoothing, shake rejection, calibrated upright baseline (median of
+     the countdown's last 900ms), held-past-threshold, return-to-neutral. */
+  var tiltState = "unknown"; // unknown | needs-permission | live | unavailable | denied
+  var tiltSeen = false, tiltGranted = false;
   var IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
                (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var tiltDeg = parseInt(localStorage.getItem("whoami-tilt-deg3") || "32", 10);
-  var tilt = { fz: 0, init: false, angle: 0, baseline: 0, delta: 0,
+  var tilt = { init: false, angle: 0, baseline: 0, delta: 0,
                armed: false, neutralSince: 0, overDir: 0, overSince: 0,
-               samples: [], calibrating: false, notArmedSince: 0, lastEvent: 0 };
+               samples: [], calibrating: false, notArmedSince: 0,
+               lastEvent: 0, lastMotion: 0, lastOrient: 0 };
   function clampBaseline(v) { return Math.max(-22, Math.min(22, v)); }
   function calibrateTilt() {
     var now = Date.now();
@@ -421,28 +431,17 @@
     tilt.calibrating = false; tilt.samples = [];
     tilt.armed = false; tilt.neutralSince = 0; tilt.overDir = 0; tilt.notArmedSince = now;
   }
-  function onMotion(ev) {
-    var a = ev.accelerationIncludingGravity;
-    if (!a || a.x === null || a.z === null || a.z === undefined) return;
-    var mag = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z);
-    if (mag < 6.5 || mag > 13.5) return; // shake / free-fall / hard movement: ignore
-    tiltSeen = true; tiltState = "live"; tilt.lastEvent = Date.now();
-    var z = a.z * (9.8 / mag) * (IS_IOS ? -1 : 1); // normalize, face-up = +9.8
-    var dt = (ev.interval && ev.interval > 0) ? ev.interval : 16;
+  function processTiltAngle(rawAngle, dt) {
     var alpha = Math.min(0.5, Math.max(0.05, dt / (dt + 120))); // low-pass ~120ms
-    if (!tilt.init) { tilt.fz = z; tilt.init = true; }
-    else tilt.fz += alpha * (z - tilt.fz);
-    tilt.angle = Math.asin(Math.max(-1, Math.min(1, tilt.fz / 9.8))) * 180 / Math.PI;
+    if (!tilt.init) { tilt.angle = rawAngle; tilt.init = true; }
+    else tilt.angle += alpha * (rawAngle - tilt.angle);
     if (tilt.calibrating) { tilt.samples.push({ t: Date.now(), angle: tilt.angle }); if (tilt.samples.length > 200) tilt.samples.shift(); }
     var delta = tilt.angle - tilt.baseline;
     if (reverseTilt) delta = -delta;
     tilt.delta = delta;
     var now = Date.now();
-    // slow drift correction while held near neutral during play
     if (playing && tilt.armed && Math.abs(delta) < 8)
       tilt.baseline += 0.002 * (tilt.angle - tilt.baseline);
-    // self-heal: if stuck unarmed (bad calibration), ease baseline toward
-    // the current held angle so neutral can arm again instead of deadlocking
     if (playing && !tilt.armed) {
       if (!tilt.notArmedSince) tilt.notArmedSince = now;
       else if (now - tilt.notArmedSince > 1200 && Math.abs(delta) >= 13)
@@ -464,10 +463,32 @@
     var dir = delta > tiltDeg ? 1 : delta < -tiltDeg ? -1 : 0;
     if (!dir) { tilt.overDir = 0; return; }
     if (tilt.overDir !== dir) { tilt.overDir = dir; tilt.overSince = now; return; }
-    if (now - tilt.overSince >= 220) { // held past threshold: fire once
+    if (now - tilt.overSince >= 220) {
       tilt.armed = false; tilt.overDir = 0; tilt.neutralSince = 0;
       answer(dir > 0); // tilt UP = correct, tilt DOWN = skip
     }
+  }
+  function onMotion(ev) {
+    var a = ev.accelerationIncludingGravity;
+    if (!a || a.x === null || a.z === null || a.z === undefined) return;
+    var mag = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z);
+    if (mag < 6.5 || mag > 13.5) return; // shake / free-fall: ignore
+    tiltSeen = true; tiltState = "live";
+    tilt.lastEvent = tilt.lastMotion = Date.now();
+    var z = a.z * (9.8 / mag) * (IS_IOS ? -1 : 1); // face-up = +9.8
+    var raw = Math.asin(Math.max(-1, Math.min(1, z / 9.8))) * 180 / Math.PI;
+    processTiltAngle(raw, (ev.interval && ev.interval > 0) ? ev.interval : 16);
+  }
+  function onOrientation(ev) {
+    if (ev.beta === null || ev.beta === undefined || ev.gamma === null || ev.gamma === undefined) return;
+    var now = Date.now();
+    if (now - tilt.lastMotion < 400) return; // motion source is alive, prefer it
+    tiltSeen = true; tiltState = "live"; tilt.lastEvent = now;
+    var b = ev.beta * Math.PI / 180, g = ev.gamma * Math.PI / 180;
+    var raw = Math.asin(Math.max(-1, Math.min(1, Math.cos(b) * Math.cos(g)))) * 180 / Math.PI;
+    var dt = tilt.lastOrient ? Math.min(100, now - tilt.lastOrient) : 16;
+    tilt.lastOrient = now;
+    processTiltAngle(raw, dt);
   }
   function updateTiltMeter(delta) {
     if ($("screen-ready").hidden) return;
@@ -476,31 +497,54 @@
     else if (delta < -tiltDeg) { m.textContent = "⬇ " + t("skip") + " ↷ " + deg + "°"; m.className = "skip"; }
     else { m.textContent = t("tiltTry") + " (" + (deg > 0 ? "+" : "") + deg + "° " + t("neutral") + ")"; m.className = ""; }
   }
-  var tiltListenerAdded = false;
-  function addTiltListener() {
-    if (tiltListenerAdded) return; tiltListenerAdded = true;
+  var tiltListenersAdded = false;
+  function addTiltListeners() {
+    if (tiltListenersAdded) return; tiltListenersAdded = true;
     window.addEventListener("devicemotion", onMotion);
+    window.addEventListener("deviceorientation", onOrientation);
   }
+  function needsPermission() {
+    return (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") ||
+           (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function");
+  }
+  // Must be called directly inside a tap handler on iOS Safari.
   function initTilt() {
-    if (typeof DeviceMotionEvent === "undefined") { tiltState = "unavailable"; return Promise.resolve(false); }
-    if (typeof DeviceMotionEvent.requestPermission === "function") {
-      if (tiltState === "live") return Promise.resolve(true);
-      tiltState = "needs-permission";
-      return DeviceMotionEvent.requestPermission().then(function (res) {
-        if (res === "granted") { addTiltListener(); tiltState = "live"; return true; }
-        tiltState = "unavailable"; return false;
-      }).catch(function () { tiltState = "unavailable"; return false; });
+    if (typeof DeviceMotionEvent === "undefined" && typeof DeviceOrientationEvent === "undefined") {
+      tiltState = "unavailable"; refreshReadyNote(); return Promise.resolve(false);
     }
-    addTiltListener();
-    tiltState = "live";
-    setTimeout(function () { if (!tiltSeen && tiltState === "live") tiltState = "unavailable"; refreshReadyNote(); }, 1500);
+    if (needsPermission() && !tiltGranted) {
+      tiltState = "needs-permission"; refreshReadyNote();
+      var reqs = [];
+      if (typeof DeviceMotionEvent !== "undefined" && DeviceMotionEvent.requestPermission)
+        reqs.push(DeviceMotionEvent.requestPermission());
+      if (typeof DeviceOrientationEvent !== "undefined" && DeviceOrientationEvent.requestPermission)
+        reqs.push(DeviceOrientationEvent.requestPermission());
+      return Promise.all(reqs.map(function (p) { return p.catch(function () { return "denied"; }); }))
+        .then(function (res) {
+          if (res.indexOf("granted") !== -1) {
+            tiltGranted = true; addTiltListeners(); tiltState = "live";
+            refreshReadyNote(); return true;
+          }
+          tiltState = "denied"; refreshReadyNote(); return false;
+        });
+    }
+    addTiltListeners();
+    if (tiltState !== "live") tiltState = "unknown";
+    setTimeout(refreshReadyNote, 2000);
+    refreshReadyNote();
     return Promise.resolve(true);
   }
   function refreshReadyNote() {
-    var m = $("tilt-meter");
-    if (tiltState === "unavailable") { m.textContent = t("tiltNo"); m.className = ""; }
-    else if (tiltState === "needs-permission") { m.textContent = t("tiltTap"); m.className = ""; }
-    else if (!tiltSeen) { m.textContent = t("tiltTry"); m.className = ""; }
+    var st = $("tilt-status"), btn = $("enable-tilt-btn");
+    if (!st || !btn) return;
+    if (tiltSeen) { st.textContent = t("sensorLive"); btn.hidden = true; }
+    else if (tiltState === "denied") { st.textContent = t("sensorDenied"); btn.hidden = false; }
+    else if (tiltState === "needs-permission") { st.textContent = t("tiltTap"); btn.hidden = false; }
+    else if (tiltState === "unavailable") { st.textContent = t("sensorBlocked"); btn.hidden = true; }
+    else if (Date.now() - tilt.lastEvent > 2000 && tiltListenersAdded) {
+      st.textContent = t("sensorBlocked"); btn.hidden = !needsPermission();
+    } else { st.textContent = t("sensorWait"); btn.hidden = !needsPermission(); }
+    if (!$("screen-ready").hidden && !tiltSeen) $("tilt-meter").textContent = "";
   }
 
   /* ---------- game state ---------- */
@@ -518,7 +562,8 @@
     setTimeout(function () { if (!$("screen-ready").hidden && tiltSeen) calibrateTilt(); }, 700);
     updateReverseBtn();
     show("screen-ready");
-    initTilt().then(refreshReadyNote); refreshReadyNote();
+    if (needsPermission() && !tiltGranted) { tiltState = "needs-permission"; refreshReadyNote(); }
+    else initTilt();
   }
   $("ready-back").addEventListener("click", function (e) { e.preventDefault(); show("screen-home"); renderCats(); });
   $("timer-seg").addEventListener("click", function (e) {
@@ -538,6 +583,7 @@
   });
 
   $("calibrate-btn").addEventListener("click", function () { calibrateTilt(); buzz(40); });
+  $("enable-tilt-btn").addEventListener("click", function () { initTilt(); });
   $("sens-seg").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     tiltDeg = parseInt(b.getAttribute("data-deg"), 10);

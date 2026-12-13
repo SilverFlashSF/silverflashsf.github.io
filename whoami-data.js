@@ -31,7 +31,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Minerva McGonagall",
   "category": "famous",
   "subcategory": "Harry Potter",
-  "image": "https://i.pinimg.com/originals/96/8d/a3/968da3567f7e5d47deaad196ce7256a1.jpg",
+  "image": "https://i.pinimg.com/736x/96/8d/a3/968da3567f7e5d47deaad196ce7256a1.jpg",
   "status": "confirmed"
  },
  {
@@ -127,7 +127,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Kuromi",
   "category": "famous",
   "subcategory": "Sanrio",
-  "image": "https://i.pinimg.com/originals/57/d1/a4/57d1a4336b6490434f1208672a048aed.jpg",
+  "image": "https://i.pinimg.com/736x/57/d1/a4/57d1a4336b6490434f1208672a048aed.jpg",
   "status": "confirmed"
  },
  {
@@ -135,7 +135,7 @@ window.WHOAMI_ENTRIES = [
   "name": "My Melody",
   "category": "famous",
   "subcategory": "Sanrio",
-  "image": "https://i.pinimg.com/originals/60/f0/aa/60f0aaa627d5440c4bde104448b62792.jpg",
+  "image": "https://i.pinimg.com/736x/60/f0/aa/60f0aaa627d5440c4bde104448b62792.jpg",
   "status": "confirmed"
  },
  {
@@ -151,7 +151,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Pochacco",
   "category": "famous",
   "subcategory": "Sanrio",
-  "image": "https://i.pinimg.com/originals/c4/c0/34/c4c03463ee7eb64dcae4f0687a796676.jpg",
+  "image": "https://i.pinimg.com/736x/c4/c0/34/c4c03463ee7eb64dcae4f0687a796676.jpg",
   "status": "confirmed"
  },
  {
@@ -247,7 +247,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Jerry",
   "category": "famous",
   "subcategory": "Classic Characters",
-  "image": "https://image.tmdb.org/t/p/original/ptIySRDs7RxHJkFaFwUo8V9AhMr.jpg",
+  "image": "https://image.tmdb.org/t/p/w500/ptIySRDs7RxHJkFaFwUo8V9AhMr.jpg",
   "status": "confirmed"
  },
  {
@@ -287,7 +287,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Snoopy",
   "category": "famous",
   "subcategory": "Classic Characters",
-  "image": "https://i.pinimg.com/originals/48/d8/22/48d8220559f001969c4fb2daa6af4558.jpg",
+  "image": "https://i.pinimg.com/736x/48/d8/22/48d8220559f001969c4fb2daa6af4558.jpg",
   "status": "confirmed"
  },
  {
@@ -391,7 +391,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Charlie Chaplin",
   "category": "famous",
   "subcategory": "Actors",
-  "image": "https://i.pinimg.com/originals/2c/b2/0f/2cb20f3918acdc49be1f947afe8ab522.jpg",
+  "image": "https://i.pinimg.com/736x/2c/b2/0f/2cb20f3918acdc49be1f947afe8ab522.jpg",
   "status": "confirmed"
  },
  {
@@ -423,7 +423,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Bruce Lee",
   "category": "famous",
   "subcategory": "Actors",
-  "image": "https://i.pinimg.com/originals/01/ca/31/01ca312034babbf84da2bb0662dbd195.jpg",
+  "image": "https://i.pinimg.com/736x/01/ca/31/01ca312034babbf84da2bb0662dbd195.jpg",
   "status": "confirmed"
  },
  {
@@ -559,7 +559,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Megumi Fushiguro",
   "category": "anime-characters",
   "subcategory": "Jujutsu Kaisen",
-  "image": "https://i.pinimg.com/originals/b9/65/9c/b9659c50c97fd997c2b98750029a2612.jpg",
+  "image": "https://i.pinimg.com/736x/b9/65/9c/b9659c50c97fd997c2b98750029a2612.jpg",
   "status": "confirmed"
  },
  {
@@ -567,7 +567,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Kento Nanami",
   "category": "anime-characters",
   "subcategory": "Jujutsu Kaisen",
-  "image": "https://i.pinimg.com/originals/37/0d/b7/370db750b0ecd27cd5173e1eba691215.jpg",
+  "image": "https://i.pinimg.com/736x/37/0d/b7/370db750b0ecd27cd5173e1eba691215.jpg",
   "status": "confirmed"
  },
  {
@@ -575,7 +575,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Mei Mei",
   "category": "anime-characters",
   "subcategory": "Jujutsu Kaisen",
-  "image": "https://i.pinimg.com/originals/50/92/3c/50923c060f5e1cecbbf8b59c3a7821e3.jpg",
+  "image": "https://i.pinimg.com/736x/50/92/3c/50923c060f5e1cecbbf8b59c3a7821e3.jpg",
   "status": "confirmed"
  },
  {
@@ -591,7 +591,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Satoru Gojo",
   "category": "anime-characters",
   "subcategory": "Jujutsu Kaisen",
-  "image": "https://i.pinimg.com/originals/1f/bf/f8/1fbff8d9b24e8ddfb8d139a7b106b32e.jpg",
+  "image": "https://i.pinimg.com/736x/1f/bf/f8/1fbff8d9b24e8ddfb8d139a7b106b32e.jpg",
   "status": "confirmed"
  },
  {
@@ -599,7 +599,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Ryomen Sukuna",
   "category": "anime-characters",
   "subcategory": "Jujutsu Kaisen",
-  "image": "https://i.pinimg.com/originals/a0/25/d2/a025d211f224eccf3d957fabe314d837.jpg",
+  "image": "https://i.pinimg.com/736x/a0/25/d2/a025d211f224eccf3d957fabe314d837.jpg",
   "status": "confirmed"
  },
  {
@@ -623,7 +623,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Toge Inumaki",
   "category": "anime-characters",
   "subcategory": "Jujutsu Kaisen",
-  "image": "https://i.pinimg.com/originals/48/dd/9b/48dd9b05e6e7c21480ee8a28a331bd1f.jpg",
+  "image": "https://i.pinimg.com/736x/48/dd/9b/48dd9b05e6e7c21480ee8a28a331bd1f.jpg",
   "status": "confirmed"
  },
  {
@@ -639,7 +639,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Toji Fushiguro",
   "category": "anime-characters",
   "subcategory": "Jujutsu Kaisen",
-  "image": "https://i.pinimg.com/originals/60/fa/10/60fa108c95fa055e19e2c2a03c71b5f0.jpg",
+  "image": "https://i.pinimg.com/736x/60/fa/10/60fa108c95fa055e19e2c2a03c71b5f0.jpg",
   "status": "confirmed"
  },
  {
@@ -655,7 +655,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Mahito",
   "category": "anime-characters",
   "subcategory": "Jujutsu Kaisen",
-  "image": "https://i.pinimg.com/originals/9c/b5/d0/9cb5d04fa8edac27cc71cf00f22f3fd1.jpg",
+  "image": "https://i.pinimg.com/736x/9c/b5/d0/9cb5d04fa8edac27cc71cf00f22f3fd1.jpg",
   "status": "confirmed"
  },
  {
@@ -663,7 +663,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Choso",
   "category": "anime-characters",
   "subcategory": "Jujutsu Kaisen",
-  "image": "https://i.pinimg.com/originals/3d/98/76/3d98760933e47cb5747ae74b26fd6391.jpg",
+  "image": "https://i.pinimg.com/736x/3d/98/76/3d98760933e47cb5747ae74b26fd6391.jpg",
   "status": "confirmed"
  },
  {
@@ -695,7 +695,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Usopp",
   "category": "anime-characters",
   "subcategory": "One Piece",
-  "image": "https://i.pinimg.com/originals/81/1d/7d/811d7dea3125b332532d9dfad0ec0822.jpg",
+  "image": "https://i.pinimg.com/736x/81/1d/7d/811d7dea3125b332532d9dfad0ec0822.jpg",
   "status": "confirmed"
  },
  {
@@ -711,7 +711,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Sanji",
   "category": "anime-characters",
   "subcategory": "One Piece",
-  "image": "https://i.pinimg.com/originals/75/aa/c7/75aac75973bfaefd1bdece6f1c10f410.jpg",
+  "image": "https://i.pinimg.com/736x/75/aa/c7/75aac75973bfaefd1bdece6f1c10f410.jpg",
   "status": "confirmed"
  },
  {
@@ -727,7 +727,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Tony Tony Chopper",
   "category": "anime-characters",
   "subcategory": "One Piece",
-  "image": "https://i.pinimg.com/originals/fe/6e/1b/fe6e1b1ebf9ca415bca59f6c37cc09bf.jpg",
+  "image": "https://i.pinimg.com/736x/fe/6e/1b/fe6e1b1ebf9ca415bca59f6c37cc09bf.jpg",
   "status": "confirmed"
  },
  {
@@ -735,7 +735,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Shanks",
   "category": "anime-characters",
   "subcategory": "One Piece",
-  "image": "https://i.pinimg.com/originals/01/e9/58/01e9583794e876adc6927de44f1a7b03.jpg",
+  "image": "https://i.pinimg.com/736x/01/e9/58/01e9583794e876adc6927de44f1a7b03.jpg",
   "status": "confirmed"
  },
  {
@@ -743,7 +743,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Portgas D. Ace",
   "category": "anime-characters",
   "subcategory": "One Piece",
-  "image": "https://i.pinimg.com/originals/18/9f/02/189f0247c1b9209aecbde7be88d7c40d.jpg",
+  "image": "https://i.pinimg.com/736x/18/9f/02/189f0247c1b9209aecbde7be88d7c40d.jpg",
   "status": "confirmed"
  },
  {
@@ -903,7 +903,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Levi Ackerman",
   "category": "anime-characters",
   "subcategory": "Attack on Titan",
-  "image": "https://i.pinimg.com/originals/47/2e/96/472e9618b35e0498dc1b820e4cec9a0f.jpg",
+  "image": "https://i.pinimg.com/736x/47/2e/96/472e9618b35e0498dc1b820e4cec9a0f.jpg",
   "status": "confirmed"
  },
  {
@@ -911,7 +911,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Anya Forger",
   "category": "anime-characters",
   "subcategory": "Spy x Family",
-  "image": "https://i.pinimg.com/originals/f8/b3/b8/f8b3b8f43aa2d28136090fa46672bf5c.jpg",
+  "image": "https://i.pinimg.com/736x/f8/b3/b8/f8b3b8f43aa2d28136090fa46672bf5c.jpg",
   "status": "confirmed"
  },
  {
@@ -1071,7 +1071,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Ponyo",
   "category": "anime-titles",
   "subcategory": "Anime Titles",
-  "image": "https://image.tmdb.org/t/p/original/4asYOiANVTvVaJTekEtRrLIxnwO.jpg",
+  "image": "https://image.tmdb.org/t/p/w500/4asYOiANVTvVaJTekEtRrLIxnwO.jpg",
   "status": "confirmed"
  },
  {
@@ -1167,7 +1167,7 @@ window.WHOAMI_ENTRIES = [
   "name": "The Little Mermaid",
   "category": "cartoon-titles",
   "subcategory": "Cartoon Titles",
-  "image": "https://i.pinimg.com/originals/1f/42/64/1f4264c3c69a4b1a20368fbdf336ddae.jpg",
+  "image": "https://i.pinimg.com/736x/1f/42/64/1f4264c3c69a4b1a20368fbdf336ddae.jpg",
   "status": "confirmed"
  },
  {
@@ -1191,7 +1191,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Snow White",
   "category": "cartoon-titles",
   "subcategory": "Cartoon Titles",
-  "image": "https://image.tmdb.org/t/p/original/tI2CILAEmZ7zl7AHpmSaZIp6dqS.jpg",
+  "image": "https://image.tmdb.org/t/p/w500/tI2CILAEmZ7zl7AHpmSaZIp6dqS.jpg",
   "status": "confirmed"
  },
  {
@@ -1199,7 +1199,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Sleeping Beauty",
   "category": "cartoon-titles",
   "subcategory": "Cartoon Titles",
-  "image": "https://i.pinimg.com/originals/bf/ff/a3/bfffa3d271986073071c1fffe1877e69.jpg",
+  "image": "https://i.pinimg.com/736x/bf/ff/a3/bfffa3d271986073071c1fffe1877e69.jpg",
   "status": "confirmed"
  },
  {
@@ -1247,7 +1247,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Toy Story",
   "category": "cartoon-titles",
   "subcategory": "Cartoon Titles",
-  "image": "https://image.tmdb.org/t/p/original/xNSc4Rqsz3Q1MzOwFWV4RmkSMJJ.jpg",
+  "image": "https://image.tmdb.org/t/p/w500/xNSc4Rqsz3Q1MzOwFWV4RmkSMJJ.jpg",
   "status": "confirmed"
  },
  {
@@ -1279,7 +1279,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Inside Out",
   "category": "cartoon-titles",
   "subcategory": "Cartoon Titles",
-  "image": "https://i.pinimg.com/originals/76/e6/2c/76e62ca90125cb98a479d0a906243438.jpg",
+  "image": "https://i.pinimg.com/736x/76/e6/2c/76e62ca90125cb98a479d0a906243438.jpg",
   "status": "confirmed"
  },
  {
@@ -1295,7 +1295,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Coco",
   "category": "cartoon-titles",
   "subcategory": "Cartoon Titles",
-  "image": "https://i.pinimg.com/originals/f8/dd/f7/f8ddf7fea4763e3bcebd4dc66c391f3b.jpg",
+  "image": "https://i.pinimg.com/736x/f8/dd/f7/f8ddf7fea4763e3bcebd4dc66c391f3b.jpg",
   "status": "confirmed"
  },
  {
@@ -1367,7 +1367,7 @@ window.WHOAMI_ENTRIES = [
   "name": "The Powerpuff Girls",
   "category": "cartoon-titles",
   "subcategory": "Cartoon Titles",
-  "image": "https://image.tmdb.org/t/p/original/qdC8cMHLGW5HlPw92IW2hl1sFX3.jpg",
+  "image": "https://image.tmdb.org/t/p/w500/qdC8cMHLGW5HlPw92IW2hl1sFX3.jpg",
   "status": "confirmed"
  },
  {
@@ -1383,7 +1383,7 @@ window.WHOAMI_ENTRIES = [
   "name": "The Simpsons",
   "category": "cartoon-titles",
   "subcategory": "Cartoon Titles",
-  "image": "https://image.tmdb.org/t/p/original//s3b8TZWwmkYc2KoJ5zk77qB6PzY.jpg",
+  "image": "https://image.tmdb.org/t/p/w500//s3b8TZWwmkYc2KoJ5zk77qB6PzY.jpg",
   "status": "confirmed"
  },
  {
@@ -1391,7 +1391,7 @@ window.WHOAMI_ENTRIES = [
   "name": "Mr. Bean: The Animated Series",
   "category": "cartoon-titles",
   "subcategory": "Cartoon Titles",
-  "image": "https://image.tmdb.org/t/p/original/1V2PSez4pNZ9a4Bbomm7KZiQJ44.jpg",
+  "image": "https://image.tmdb.org/t/p/w500/1V2PSez4pNZ9a4Bbomm7KZiQJ44.jpg",
   "status": "confirmed"
  },
  {

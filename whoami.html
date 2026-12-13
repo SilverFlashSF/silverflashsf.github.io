@@ -77,7 +77,7 @@
   #screen-count { text-align:center; padding-top:12vh; }
   #count-num { font-size:clamp(90px,26vw,180px); font-weight:800; color:#ffd166; line-height:1; }
   #screen-count p { font-size:21px; font-weight:600; }
-  #screen-play { max-width:none; padding:10px 12px 14px; height:100dvh; display:flex; flex-direction:column; touch-action:none; user-select:none; -webkit-user-select:none; }
+  #screen-play { max-width:1100px; margin:0 auto; padding:10px 12px 14px; height:100dvh; display:flex; flex-direction:column; touch-action:none; user-select:none; -webkit-user-select:none; }
   .play-top { display:flex; justify-content:space-between; align-items:center; gap:10px; }
   #timer { font-size:clamp(30px,7vw,46px); font-weight:800; font-variant-numeric:tabular-nums; }
   #timer.low { color:#ff8a7a; animation:pulse 1s infinite; }
@@ -91,8 +91,8 @@
   #card { flex:1; min-height:0; background:#fffaf0; color:#173b2f; border-radius:24px; overflow:hidden;
     display:flex; flex-direction:column; box-shadow:0 14px 34px rgba(0,0,0,.45); }
   #card-img-wrap { flex:1; min-height:0; position:relative; background:#123f31; display:flex; align-items:center; justify-content:center; }
-  #card-img { width:100%; height:100%; object-fit:contain; }
-  #card-fallback { font-size:110px; }
+  #card-img { width:100%; height:100%; object-fit:contain; transition:opacity .18s; }
+  #card-fallback { font-size:110px; position:absolute; }
   #card-text { padding:10px 16px 14px; text-align:center; flex:1; display:flex; flex-direction:column; justify-content:center; }
   #card-sub { color:#b92c22; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; font-size:13px; }
   #card-name { font-size:clamp(34px,8.5vw,64px); font-weight:800; line-height:1.12; margin:2px 0; overflow-wrap:anywhere; }
@@ -256,7 +256,7 @@
       roundTime:"Round time", reverse:"Tilt feels reversed?", start:"Start",
       getReady:"Get ready… hold the phone on your forehead!", skip:"SKIP", correct:"CORRECT",
       paused:"Paused", resume:"Resume", endRound:"End round", timesUp:"Time's up!", deckDone:"Deck finished!",
-      correctCount:"correct", playAgain:"Play again", changeCat:"Change category",
+      correctCount:"correct", roundOver:"Round over!", playAgain:"Play again", changeCat:"Change category",
       cards:"cards", left:"left", reset:"↺ Reset",
       tiltTry:"Try tilting the phone now to test ⬆⬇", tiltNo:"No tilt sensor here — use the big buttons / swipe / arrow keys.",
       tiltTap:"Tap Start and allow motion access to use tilt.",
@@ -268,7 +268,7 @@
       roundTime:"ကစားချိန်", reverse:"စောင်းတာ ပြောင်းပြန်ဖြစ်နေလား?", start:"စတင်ပါ",
       getReady:"အသင့်ပြင်ပါ… ဖုန်းကို နဖူးမှာ ကပ်ထားပါ!", skip:"ကျော်", correct:"မှန်",
       paused:"ခဏရပ်ထားသည်", resume:"ဆက်ကစားပါ", endRound:"အဆုံးသတ်ပါ", timesUp:"အချိန် ပြည့်ပါပြီ!", deckDone:"ကတ်ကုန်ပါပြီ!",
-      correctCount:"မှန်", playAgain:"ထပ်ကစားပါ", changeCat:"အမျိုးအစား ပြောင်းပါ",
+      correctCount:"မှန်", roundOver:"ပွဲပြီးပါပြီ!", playAgain:"ထပ်ကစားပါ", changeCat:"အမျိုးအစား ပြောင်းပါ",
       cards:"ကတ်", left:"ကျန်", reset:"↺ ပြန်စ",
       tiltTry:"ဖုန်းကို စောင်းကြည့်ပြီး စမ်းပါ ⬆⬇", tiltNo:"ဒီဖုန်းမှာ tilt မရပါ — ခလုတ်ကြီးတွေ / ပွတ်ဆွဲတာ သုံးပါ။",
       tiltTap:"Tilt သုံးဖို့ Start နှိပ်ပြီး motion ခွင့်ပြုပါ။",
@@ -426,7 +426,7 @@
 
   /* ---------- game state ---------- */
   var currentCat = null, roundSeconds = 60;
-  var deck = [], deckIdx = 0, current = null;
+  var deck = [], deckIdx = 0, current = null, deckReady = false;
   var playing = false, paused = false, lockInput = false;
   var timeLeft = 0, timerInt = null, results = [], wakeLock = null;
 
@@ -435,6 +435,7 @@
     $("ready-title").textContent = cat.icon + " " + (lang === "my" ? cat.mm : cat.en);
     $("ready-sub").textContent = lang === "my" ? cat.en : cat.mm;
     $("ready-note").textContent = "";
+    buildDeck(); deckReady = true; preloadNext();
     updateReverseBtn();
     show("screen-ready");
     initTilt().then(refreshReadyNote); refreshReadyNote();
@@ -467,7 +468,7 @@
     deck = shuffle(fresh.slice()); deckIdx = 0;
   }
   function preloadNext() {
-    for (var i = deckIdx; i < Math.min(deckIdx + 6, deck.length); i++) {
+    for (var i = deckIdx; i < Math.min(deckIdx + 12, deck.length); i++) {
       if (deck[i].image) { var im = new Image(); im.src = deck[i].image; }
     }
   }
@@ -481,9 +482,12 @@
     nameEl.classList.toggle("mm", /[\u1000-\u109F]/.test(current.name));
     $("card-sub").textContent = currentCat.id === "numbers" ? "" : (current.subcategory || "");
     if (current.image) {
-      fb.hidden = true; img.hidden = false;
+      img.hidden = false; img.style.opacity = "0";
+      fb.hidden = false; fb.textContent = currentCat.icon;
+      img.onload = function () { img.style.opacity = "1"; fb.hidden = true; };
       img.onerror = function () { img.hidden = true; fb.hidden = false; fb.textContent = currentCat.icon; };
       img.src = current.image; img.alt = current.name;
+      if (img.complete && img.naturalWidth) { img.style.opacity = "1"; fb.hidden = true; }
       $("card-img-wrap").style.display = "";
     } else if (currentCat.id === "numbers") {
       $("card-img-wrap").style.display = "none";
@@ -539,7 +543,9 @@
     if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (w) { wakeLock = w; }).catch(function () {});
   }
   function startRound() {
-    buildDeck(); results = []; updateScore();
+    if (!deckReady) buildDeck();
+    deckReady = false;
+    results = []; updateScore();
     show("screen-count");
     var n = 3; $("count-num").textContent = n; sndCount(false);
     var iv = setInterval(function () {
@@ -568,14 +574,14 @@
   $("start-btn").addEventListener("click", function () {
     initTilt().then(function () { startRound(); });
   });
-  function endRound(deckDone) {
+  function endRound(deckDone, early) {
     if (!playing && !deckDone) return;
     playing = false; clearInterval(timerInt);
     $("flash").hidden = true;
     if (wakeLock) { wakeLock.release().catch(function () {}); wakeLock = null; }
     sndEnd(); buzz([120, 60, 120]);
     var okCount = results.filter(function (r) { return r.ok; }).length;
-    $("results-title").textContent = deckDone ? "🎉 " + t("deckDone") : "⏰ " + t("timesUp");
+    $("results-title").textContent = deckDone ? "🎉 " + t("deckDone") : early ? "🏁 " + t("roundOver") : "⏰ " + t("timesUp");
     $("results-score").textContent = okCount;
     $("result-list").innerHTML = results.map(function (r) {
       return '<div class="' + (r.ok ? "ok" : "sk") + '">' + (r.ok ? "✓ " : "↷ ") +
@@ -590,7 +596,7 @@
   }
   $("pause-btn").addEventListener("click", togglePause);
   $("resume-btn").addEventListener("click", togglePause);
-  $("end-btn").addEventListener("click", function () { $("pause-overlay").hidden = true; paused = false; endRound(false); });
+  $("end-btn").addEventListener("click", function () { $("pause-overlay").hidden = true; paused = false; endRound(false, true); });
   $("quit-btn").addEventListener("click", function () {
     $("pause-overlay").hidden = true; playing = false; paused = false; clearInterval(timerInt);
     show("screen-home"); renderCats();

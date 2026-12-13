@@ -538,21 +538,22 @@
       if (deck[i].image) { var im = new Image(); im.src = deck[i].image; }
     }
   }
+  function displayName(e) { return (lang === "en" && e.nameEn) ? e.nameEn : e.name; }
   function showCard() {
     if (deckIdx >= deck.length) { endRound(true); return; }
     current = deck[deckIdx++];
     var used = usedSet(currentCat.id); used.add(current.id); saveUsed(currentCat.id, used);
     var nameEl = $("card-name"), img = $("card-img"), fb = $("card-fallback");
-    nameEl.textContent = current.name;
+    nameEl.textContent = displayName(current);
     nameEl.classList.toggle("number", currentCat.id === "numbers");
-    nameEl.classList.toggle("mm", /[\u1000-\u109F]/.test(current.name));
+    nameEl.classList.toggle("mm", /[\u1000-\u109F]/.test(displayName(current)));
     $("card-sub").textContent = (currentCat.id === "numbers" || lang === "my") ? "" : (current.subcategory || "");
     if (current.image) {
       img.hidden = false; img.style.opacity = "0";
       fb.hidden = false; fb.textContent = currentCat.icon;
       img.onload = function () { img.style.opacity = "1"; fb.hidden = true; };
       img.onerror = function () { img.hidden = true; fb.hidden = false; fb.textContent = currentCat.icon; };
-      img.src = current.image; img.alt = current.name;
+      img.src = current.image; img.alt = displayName(current);
       if (img.complete && img.naturalWidth) { img.style.opacity = "1"; fb.hidden = true; }
       $("card-img-wrap").style.display = "";
     } else if (currentCat.id === "numbers") {
@@ -577,7 +578,7 @@
   function answer(ok) {
     if (!playing || paused || lockInput || !current) return;
     lockInput = true;
-    results.push({ name: current.name, ok: ok });
+    results.push({ name: displayName(current), ok: ok });
     updateScore();
     if (ok) { sndCorrect(); buzz(60); } else { sndSkip(); buzz([40, 40, 40]); }
     var f = $("flash");

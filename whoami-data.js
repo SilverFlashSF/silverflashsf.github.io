@@ -1432,7 +1432,8 @@ window.WHOAMI_ENTRIES = [
   "category": "burmese-words",
   "subcategory": "Burmese Food",
   "image": "https://i.ytimg.com/vi/BSSgVnVbwcg/hqdefault.jpg",
-  "status": "provisional"
+  "status": "provisional",
+  "nameEn": "Mont Sein Paung"
  },
  {
   "id": "burmese-words-food-179",
@@ -1440,6 +1441,7 @@ window.WHOAMI_ENTRIES = [
   "category": "burmese-words",
   "subcategory": "Burmese Food",
   "image": "https://i.ytimg.com/vi/AN9AGgufj5M/hqdefault.jpg",
-  "status": "provisional"
+  "status": "provisional",
+  "nameEn": "Mont Kyo Lain"
  }
 ];

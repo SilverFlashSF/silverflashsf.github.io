@@ -170,6 +170,13 @@
       <div class="tilt-down">⬇ <span data-i18n="tiltDown">Tilt DOWN = Skip</span><span class="mm">အောက်စောင်း = ကျော် ↷</span></div>
     </div>
     <div id="tilt-meter"></div>
+    <div style="text-align:center"><button type="button" class="toolbtn" id="calibrate-btn" style="background:#0b3d2e;color:#ffd166;border:none">◎ <span data-i18n="calibrate">Set this as upright</span></button></div>
+    <div class="seg-label" data-i18n="sensitivity">Tilt sensitivity</div>
+    <div class="seg" id="sens-seg">
+      <button type="button" data-deg="24" data-i18n="gentle">Gentle</button>
+      <button type="button" data-deg="30" class="on" data-i18n="normal">Normal</button>
+      <button type="button" data-deg="38" data-i18n="strong">Strong</button>
+    </div>
     <div class="seg-label" data-i18n="roundTime">Round time</div>
     <div class="seg" id="timer-seg">
       <button type="button" data-sec="60" class="on">60s</button>
@@ -260,7 +267,9 @@
       cards:"cards", left:"left", reset:"↺ Reset",
       tiltTry:"Try tilting the phone now to test ⬆⬇", tiltNo:"No tilt sensor here — use the big buttons / swipe / arrow keys.",
       tiltTap:"Tap Start and allow motion access to use tilt.",
-      freshDeck:"All cards used — deck reshuffled fresh! 🎉" },
+      freshDeck:"All cards used — deck reshuffled fresh! 🎉",
+      calibrate:"Set this as upright", sensitivity:"Tilt sensitivity",
+      gentle:"Gentle", normal:"Normal", strong:"Strong", neutral:"neutral" },
     my: { subtitle:"၂၀၂၆ ခရစ္စမတ် ပွဲတော် · ဒီဇင်ဘာ ၂၀", howline:"ဖုန်းကို နဖူးမှာ ကပ်ထားပါ။ သူငယ်ချင်းတွေက အရိပ်အမြွက် ပေးပါ။ ဖုန်းကို",
       up:"အပေါ်စောင်း = မှန်", down:"အောက်စောင်း = ကျော်", note:"↺ ပြန်မစမချင်း ကတ်တွေ မထပ်ပါဘူး။ မြန်မာအစားအစာ စာရင်းက တိုးလာဦးမှာပါ!",
       categories:"အမျိုးအစားများ", step1:"ဖုန်းကို နဖူးမှာ ကပ်ထားပါ၊ မျက်နှာပြင်က သူငယ်ချင်းတွေဘက်ကို လှည့်ထားပါ။",
@@ -272,7 +281,9 @@
       cards:"ကတ်", left:"ကျန်", reset:"↺ ပြန်စ",
       tiltTry:"ဖုန်းကို စောင်းကြည့်ပြီး စမ်းပါ ⬆⬇", tiltNo:"ဒီဖုန်းမှာ tilt မရပါ — ခလုတ်ကြီးတွေ / ပွတ်ဆွဲတာ သုံးပါ။",
       tiltTap:"Tilt သုံးဖို့ Start နှိပ်ပြီး motion ခွင့်ပြုပါ။",
-      freshDeck:"ကတ်အားလုံး သုံးပြီးပြီ — အသစ်ပြန်မွှေလိုက်ပါပြီ! 🎉" }
+      freshDeck:"ကတ်အားလုံး သုံးပြီးပြီ — အသစ်ပြန်မွှေလိုက်ပါပြီ! 🎉",
+      calibrate:"ဒီအနေအထားကို မတ်တပ်အဖြစ် သတ်မှတ်ပါ", sensitivity:"Tilt အာရုံခံနိုင်စွမ်း",
+      gentle:"ပျော့", normal:"ပုံမှန်", strong:"ပြင်း", neutral:"အလယ်" }
   };
   var lang = localStorage.getItem("whoami-lang") || "en";
   var soundOn = localStorage.getItem("whoami-sound") !== "off";
@@ -380,27 +391,69 @@
     else document.documentElement.requestFullscreen().catch(function () {});
   });
 
-  /* ---------- tilt ---------- */
+  /* ---------- tilt ----------
+     iPhone Safari reports accelerationIncludingGravity with the OPPOSITE
+     z sign to the spec/Android (face-up = -9.8 on iPhone, +9.8 elsewhere),
+     so flip z on iOS or up/down fire reversed. On top of that: low-pass
+     smoothing, shake rejection, a calibrated "upright" baseline (captured
+     at the end of the countdown, phone on forehead), tilt must be held
+     ~180ms past the threshold, and the phone must return near neutral
+     before the next tilt can fire. */
   var tiltState = "unknown"; // unknown | needs-permission | live | unavailable
-  var tiltArmed = true, lastZ = 0, tiltSeen = false;
+  var tiltSeen = false;
+  var IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+               (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var tiltDeg = parseInt(localStorage.getItem("whoami-tilt-deg") || "30", 10);
+  var tilt = { fz: 0, init: false, angle: 0, baseline: 0, delta: 0,
+               armed: false, neutralSince: 0, overDir: 0, overSince: 0 };
+  function calibrateTilt() {
+    tilt.baseline = tilt.angle;
+    tilt.armed = false; tilt.neutralSince = 0; tilt.overDir = 0;
+  }
   function onMotion(ev) {
     var a = ev.accelerationIncludingGravity;
-    if (!a || a.z === null || a.z === undefined) return;
-    tiltSeen = true; tiltState = "live"; lastZ = a.z;
-    var z = reverseTilt ? -a.z : a.z;
-    if (Math.abs(z) < 3.2) tiltArmed = true;
-    updateTiltMeter(z);
-    if (!playing || paused || lockInput || !tiltArmed) return;
-    if (z > 6.2) { tiltArmed = false; answer(true); }        // face up  = tilt UP   = correct
-    else if (z < -6.2) { tiltArmed = false; answer(false); }  // face down = tilt DOWN = skip
+    if (!a || a.x === null || a.z === null || a.z === undefined) return;
+    var mag = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z);
+    if (mag < 6.5 || mag > 13.5) return; // shake / free-fall / hard movement: ignore
+    tiltSeen = true; tiltState = "live";
+    var z = a.z * (9.8 / mag) * (IS_IOS ? -1 : 1); // normalize, face-up = +9.8
+    var dt = (ev.interval && ev.interval > 0) ? ev.interval : 16;
+    var alpha = Math.min(0.5, Math.max(0.05, dt / (dt + 90))); // low-pass ~90ms
+    if (!tilt.init) { tilt.fz = z; tilt.init = true; }
+    else tilt.fz += alpha * (z - tilt.fz);
+    tilt.angle = Math.asin(Math.max(-1, Math.min(1, tilt.fz / 9.8))) * 180 / Math.PI;
+    var delta = tilt.angle - tilt.baseline;
+    if (reverseTilt) delta = -delta;
+    tilt.delta = delta;
+    var now = Date.now();
+    // slow drift correction while held near neutral during play
+    if (playing && tilt.armed && Math.abs(delta) < 8)
+      tilt.baseline += 0.002 * (tilt.angle - tilt.baseline);
+    // if calibration caught the phone mid-raise, ease baseline back so
+    // neutral can arm again instead of deadlocking
+    if (playing && !tilt.armed && Math.abs(delta) >= 13 && Math.abs(delta) < 26)
+      tilt.baseline += 0.01 * (tilt.angle - tilt.baseline);
+    if (Math.abs(delta) < 13) {
+      if (!tilt.neutralSince) tilt.neutralSince = now;
+      if (now - tilt.neutralSince >= 250) tilt.armed = true;
+      tilt.overDir = 0;
+    } else tilt.neutralSince = 0;
+    updateTiltMeter(delta);
+    if (!playing || paused || lockInput || !tilt.armed) return;
+    var dir = delta > tiltDeg ? 1 : delta < -tiltDeg ? -1 : 0;
+    if (!dir) { tilt.overDir = 0; return; }
+    if (tilt.overDir !== dir) { tilt.overDir = dir; tilt.overSince = now; return; }
+    if (now - tilt.overSince >= 180) { // held past threshold: fire once
+      tilt.armed = false; tilt.overDir = 0; tilt.neutralSince = 0;
+      answer(dir > 0); // tilt UP = correct, tilt DOWN = skip
+    }
   }
-  function updateTiltMeter(z) {
+  function updateTiltMeter(delta) {
     if ($("screen-ready").hidden) return;
-    var m = $("tilt-meter");
-    if (z > 6.2) { m.textContent = "⬆ " + t("correct") + " ✓"; m.className = "good"; }
-    else if (z < -6.2) { m.textContent = "⬇ " + t("skip") + " ↷"; m.className = "skip"; }
-    else { m.textContent = t("tiltTry"); m.className = ""; }
-    m.id = "tilt-meter";
+    var m = $("tilt-meter"), deg = Math.round(delta);
+    if (delta > tiltDeg) { m.textContent = "⬆ " + t("correct") + " ✓ +" + deg + "°"; m.className = "good"; }
+    else if (delta < -tiltDeg) { m.textContent = "⬇ " + t("skip") + " ↷ " + deg + "°"; m.className = "skip"; }
+    else { m.textContent = t("tiltTry") + " (" + (deg > 0 ? "+" : "") + deg + "° " + t("neutral") + ")"; m.className = ""; }
   }
   function initTilt() {
     if (typeof DeviceMotionEvent === "undefined") { tiltState = "unavailable"; return Promise.resolve(false); }
@@ -435,7 +488,8 @@
     $("ready-title").textContent = cat.icon + " " + (lang === "my" ? cat.mm : cat.en);
     $("ready-sub").textContent = lang === "my" ? cat.en : cat.mm;
     $("ready-note").textContent = "";
-    buildDeck(); deckReady = true; preloadNext();
+    buildDeck(); deckReady = true; preloadNext(); syncSensSeg();
+    setTimeout(function () { if (!$("screen-ready").hidden && tiltSeen) calibrateTilt(); }, 700);
     updateReverseBtn();
     show("screen-ready");
     initTilt().then(refreshReadyNote); refreshReadyNote();
@@ -454,9 +508,21 @@
   $("reverse-btn").addEventListener("click", function () {
     reverseTilt = !reverseTilt;
     localStorage.setItem("whoami-reverse", reverseTilt ? "on" : "off");
-    tiltArmed = true; updateReverseBtn();
+    tilt.armed = false; tilt.neutralSince = 0; updateReverseBtn();
   });
 
+  $("calibrate-btn").addEventListener("click", function () { calibrateTilt(); buzz(40); });
+  $("sens-seg").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    tiltDeg = parseInt(b.getAttribute("data-deg"), 10);
+    localStorage.setItem("whoami-tilt-deg", String(tiltDeg));
+    $("sens-seg").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+  });
+  function syncSensSeg() {
+    $("sens-seg").querySelectorAll("button").forEach(function (x) {
+      x.classList.toggle("on", parseInt(x.getAttribute("data-deg"), 10) === tiltDeg);
+    });
+  }
   function buildDeck() {
     var pool = poolFor(currentCat.id), used = usedSet(currentCat.id);
     var fresh = pool.filter(function (e) { return !used.has(e.id); });
@@ -519,7 +585,7 @@
     $("flash-icon").textContent = ok ? "✓" : "↷";
     $("flash-word").textContent = ok ? t("correct") : t("skip");
     setTimeout(function () {
-      f.hidden = true; lockInput = false; tiltArmed = Math.abs(lastZ) < 3.2;
+      f.hidden = true; lockInput = false; tilt.armed = false; tilt.neutralSince = 0;
       if (playing && !paused) showCard();
     }, 650);
   }
@@ -553,7 +619,7 @@
       if (n > 0) { $("count-num").textContent = n; sndCount(false); }
       else {
         clearInterval(iv); sndCount(true); buzz(80);
-        playing = true; paused = false; lockInput = false; tiltArmed = true;
+        playing = true; paused = false; lockInput = false; calibrateTilt();
         timeLeft = roundSeconds; updateTimer();
         show("screen-play"); showCard(); requestWake();
         clearInterval(timerInt);

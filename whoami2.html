@@ -185,7 +185,7 @@
     </ol>
     <div id="sub-filter" hidden>
       <div class="filter-row">
-        <div class="seg-label" style="margin-top:6px"><span data-i18n="subcategories">Subcategories</span> <span id="sub-count"></span></div>
+        <div class="seg-label" style="margin-top:6px"><span data-i18n="subcategories">Subcategories</span></div>
         <div><button type="button" class="mini" id="sub-all" data-i18n="selectAll">Select all</button>
         <button type="button" class="mini" id="sub-clear" data-i18n="clearAll">Clear</button></div>
       </div>
@@ -271,7 +271,7 @@
   </div>
 </div>
 
-<footer>🎅 <span data-i18n="footer">Who Am I? · Christmas Event 2026</span> · <a href="index.html">amhantone.me</a> · v2</footer>
+<footer>🎅 <span data-i18n="footer">Who Am I? · Christmas Event 2026</span> · <a href="index.html">amhantone.me</a> · v3</footer>
 
 <script src="whoami2-data.js?v=1"></script>
 <script>
@@ -435,7 +435,7 @@
       b.type = "button"; b.className = "cat";
       b.innerHTML = '<div class="icon">' + c.icon + '</div>' +
         '<div class="name">' + (lang === "my" ? c.mm : c.en) + '</div>' +
-        '<div class="meta"><span>' + pool.length + " " + t("cards") + " · " + left + " " + t("left") + '</span></div>';
+        '<div class="meta"><span></span></div>';
       var meta = b.querySelector(".meta");
       var r = document.createElement("span");
       r.className = "reset"; r.textContent = t("reset"); r.setAttribute("role", "button");
@@ -646,15 +646,11 @@
     if (subs.length <= 1) { box.hidden = true; return; }
     box.hidden = false;
     if (!selectedSubs) selectedSubs = new Set(subs.map(function (x) { return x.sub; }));
-    $("sub-count").textContent = selectedSubs.size + "/" + subs.length;
     var wrap = $("sub-chips"); wrap.innerHTML = "";
     subs.forEach(function (x) {
       var b = document.createElement("button");
       b.type = "button"; b.className = "chip" + (selectedSubs.has(x.sub) ? " on" : "");
-      b.innerHTML = "";
-      b.appendChild(document.createTextNode(subLabel(x.sub) + " "));
-      var n = document.createElement("span"); n.className = "n"; n.textContent = x.n;
-      b.appendChild(n);
+      b.textContent = subLabel(x.sub);
       b.addEventListener("click", function () {
         if (selectedSubs.has(x.sub)) selectedSubs.delete(x.sub); else selectedSubs.add(x.sub);
         renderSubFilter(); buildDeck(); deckReady = true; preloadNext();

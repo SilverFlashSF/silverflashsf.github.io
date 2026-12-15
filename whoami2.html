@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Who Am I? 2 🎄 Christmas Event 2026 — Amhantone</title>
+<meta name="description" content="Who Am I? 2 guessing game for the Christmas Event 2026. Tilt the phone up for correct, down to skip. 10 genres: fictional characters, famous humans, anime, cartoons, Burmese celebrities, events, numbers and time.">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&family=Noto+Sans+Myanmar:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin:0; padding:0; }
+  body {
+    font-family:'Rubik','Noto Sans Myanmar',Arial,sans-serif;
+    background: radial-gradient(1200px 700px at 50% -10%, #14604a 0%, #0b3d2e 55%, #072a20 100%);
+    color:#fffaf0; min-height:100dvh; overflow-x:hidden;
+  }
+  .mm { font-family:'Noto Sans Myanmar','Rubik',sans-serif; }
+  #snow { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  #snow span { position:absolute; top:-4vh; color:#fff; opacity:.75; animation:fall linear infinite; }
+  @keyframes fall { to { transform:translateY(112vh) translateX(4vw) rotate(300deg); } }
+  @media (prefers-reduced-motion: reduce) { #snow { display:none; } }
+  .screen { position:relative; z-index:1; max-width:980px; margin:0 auto; padding:14px 16px 40px; }
+  [hidden] { display:none !important; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .topbar a { color:#ffd166; text-decoration:none; font-weight:600; font-size:15px; }
+  .topbar .tools { display:flex; gap:8px; }
+  .toolbtn { background:rgba(255,255,255,.12); color:#fffaf0; border:1px solid rgba(255,255,255,.35);
+    border-radius:20px; padding:6px 13px; font:600 14px 'Rubik','Noto Sans Myanmar',sans-serif; cursor:pointer; }
+  .toolbtn:active { transform:scale(.96); }
+  h1 { text-align:center; font-size:clamp(38px,9vw,64px); margin:18px 0 2px; letter-spacing:.5px; }
+  .subtitle { text-align:center; color:#ffd166; font-weight:600; margin:0 0 4px; font-size:clamp(15px,4vw,19px); }
+  .howline { text-align:center; color:#d8f3e7; margin:6px auto 20px; max-width:620px; font-size:15.5px; line-height:1.55; }
+  .howline b.up { color:#2ee6a8; } .howline b.down { color:#ffb3ab; }
+  .cats { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .cat { text-align:left; border:none; cursor:pointer; border-radius:18px; padding:18px;
+    background:linear-gradient(160deg,#fffaf0,#ffeecd); color:#173b2f; box-shadow:0 8px 22px rgba(0,0,0,.35);
+    font-family:inherit; position:relative; }
+  .cat:active { transform:scale(.98); }
+  .cat .icon { font-size:38px; }
+  .cat .name { font-size:21px; font-weight:800; margin:6px 0 0; }
+  .cat .name-mm { color:#5a7267; font-size:15px; }
+  .cat .meta { margin-top:10px; font-size:13.5px; color:#47665a; display:flex; justify-content:space-between; align-items:center; }
+  .cat .reset { background:#0b3d2e; color:#ffd166; border:none; border-radius:14px; padding:4px 10px;
+    font:600 12.5px 'Rubik',sans-serif; cursor:pointer; }
+  .note { text-align:center; color:#bfe6d6; font-size:13.5px; margin-top:18px; line-height:1.6; }
+  /* ready screen */
+  .ready-card { background:rgba(255,250,240,.97); color:#173b2f; border-radius:22px; padding:22px;
+    max-width:640px; margin:22px auto 0; box-shadow:0 12px 30px rgba(0,0,0,.4); }
+  .ready-card h2 { margin:0; font-size:30px; }
+  .ready-card .sub { color:#5a7267; margin:2px 0 14px; }
+  .steps { line-height:1.65; font-size:16px; padding-left:22px; margin:10px 0; }
+  .tilt-demo { display:flex; gap:10px; margin:14px 0; }
+  .tilt-demo div { flex:1; text-align:center; border-radius:14px; padding:12px 6px; font-weight:800; font-size:16px; }
+  .tilt-up { background:#d9f7ec; color:#067a55; border:2px solid #06d6a0; }
+  .tilt-down { background:#ffe3df; color:#b03a2e; border:2px solid #ff8a7a; }
+  .tilt-demo .mm { display:block; font-size:13.5px; font-weight:600; margin-top:3px; }
+  #tilt-meter { text-align:center; font-weight:800; font-size:17px; min-height:26px; color:#47665a; }
+  #tilt-meter.good { color:#067a55; } #tilt-meter.skip { color:#b03a2e; }
+  .seg { display:flex; gap:8px; margin:14px 0; }
+  .seg button { flex:1; padding:11px 4px; border-radius:12px; border:2px solid #0b3d2e; background:#fff;
+    font:800 16px 'Rubik',sans-serif; color:#0b3d2e; cursor:pointer; }
+  .seg button.on { background:#0b3d2e; color:#ffd166; }
+  .seg-label { font-weight:800; margin-top:16px; }
+  .big-btn { display:block; width:100%; border:none; cursor:pointer; border-radius:16px; padding:17px;
+    font:800 21px 'Rubik','Noto Sans Myanmar',sans-serif; margin-top:14px; }
+  .big-btn:active { transform:scale(.98); }
+  .btn-start { background:linear-gradient(160deg,#e0483e,#b92c22); color:#fff; box-shadow:0 8px 20px rgba(185,44,34,.45); }
+  .btn-ghost { background:transparent; color:#0b3d2e; border:2px solid #0b3d2e; }
+  .checkrow { display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-top:1px solid #e7dcc3; font-size:15.5px; }
+  .checkrow button { border:2px solid #0b3d2e; background:#fff; color:#0b3d2e; border-radius:20px;
+    padding:5px 14px; font:800 14px 'Rubik',sans-serif; cursor:pointer; }
+  .checkrow button.on { background:#06d6a0; border-color:#06d6a0; color:#06382a; }
+  /* countdown + play */
+  #screen-count { text-align:center; padding-top:12vh; }
+  #count-num { font-size:clamp(90px,26vw,180px); font-weight:800; color:#ffd166; line-height:1; }
+  #screen-count p { font-size:21px; font-weight:600; }
+  #screen-play { max-width:1100px; margin:0 auto; padding:10px 12px 14px; height:100dvh; display:flex; flex-direction:column; touch-action:none; user-select:none; -webkit-user-select:none; }
+  .play-top { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  #timer { font-size:clamp(30px,7vw,46px); font-weight:800; font-variant-numeric:tabular-nums; }
+  #timer.low { color:#ff8a7a; animation:pulse 1s infinite; }
+  @keyframes pulse { 50% { transform:scale(1.12); } }
+  #score-line { font-size:clamp(17px,4.5vw,23px); font-weight:800; }
+  #tilt-ind { font-size:14px; font-weight:800; color:#ffb3ab; font-variant-numeric:tabular-nums; min-width:58px; }
+  #tilt-ind.armed { color:#2ee6a8; }
+  #tilt-hint { text-align:center; color:#ffd166; font-size:14px; font-weight:600; min-height:20px; margin-top:6px; }
+  #score-line .ok { color:#2ee6a8; } #score-line .sk { color:#ffb3ab; }
+  #pause-btn { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.4); color:#fff;
+    border-radius:12px; padding:8px 14px; font:800 16px 'Rubik',sans-serif; cursor:pointer; }
+  #timer-bar-wrap { height:8px; background:rgba(255,255,255,.18); border-radius:6px; margin:8px 0 12px; overflow:hidden; }
+  #timer-bar { height:100%; width:100%; background:#ffd166; border-radius:6px; transition:width .25s linear; }
+  #card { flex:1; min-height:0; background:#fffaf0; color:#173b2f; border-radius:24px; overflow:hidden;
+    display:flex; flex-direction:column; box-shadow:0 14px 34px rgba(0,0,0,.45); }
+  #card-img-wrap { flex:1; min-height:0; position:relative; background:#123f31; display:flex; align-items:center; justify-content:center; }
+  #card-img { width:100%; height:100%; object-fit:contain; transition:opacity .18s; }
+  #card-fallback { font-size:110px; position:absolute; }
+  #card-text { padding:10px 16px 14px; text-align:center; flex:1; display:flex; flex-direction:column; justify-content:center; }
+  #card-sub { color:#b92c22; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; font-size:13px; }
+  #card-name { font-size:clamp(34px,8.5vw,64px); font-weight:800; line-height:1.12; margin:2px 0; overflow-wrap:anywhere; }
+  #card-name.number { font-size:clamp(90px,24vw,190px); line-height:1; }
+  .play-btns { display:flex; gap:12px; margin-top:12px; }
+  .play-btns button { flex:1; border:none; cursor:pointer; border-radius:18px; padding:18px 6px;
+    font:800 clamp(18px,5vw,24px) 'Rubik','Noto Sans Myanmar',sans-serif; color:#fff; }
+  .play-btns button:active { transform:scale(.97); }
+  #btn-skip { background:linear-gradient(160deg,#e0483e,#a3241a); }
+  #btn-correct { background:linear-gradient(160deg,#0bbf8a,#067a55); }
+  .play-btns small { display:block; font-size:13px; font-weight:600; opacity:.9; margin-top:2px; }
+  @media (orientation:landscape) and (max-height:560px) {
+    #card { flex-direction:row; }
+    #card-img-wrap { flex:1.15; }
+    #card-text { flex:1; display:flex; flex-direction:column; justify-content:center; }
+    .play-btns button { padding:12px 6px; }
+    #timer-bar-wrap { margin:4px 0 8px; }
+  }
+  #flash { position:fixed; inset:0; z-index:5; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-weight:800; text-align:center; color:#fff; }
+  #flash .big { font-size:clamp(56px,16vw,120px); line-height:1; }
+  #flash .word { font-size:clamp(34px,9vw,64px); }
+  #flash.correct { background:rgba(6,150,105,.96); }
+  #flash.skip { background:rgba(200,50,38,.96); }
+  /* pause + results */
+  .overlay { position:fixed; inset:0; z-index:6; background:rgba(4,32,24,.94); display:flex;
+    align-items:center; justify-content:center; padding:18px; }
+  .overlay .box { background:#fffaf0; color:#173b2f; border-radius:22px; padding:24px; width:100%; max-width:460px; text-align:center; }
+  .overlay h2 { margin:0 0 6px; font-size:30px; }
+  #results-score { font-size:64px; font-weight:800; color:#067a55; line-height:1.1; }
+  .result-list { text-align:left; max-height:38dvh; overflow:auto; margin:14px 0; font-size:17px; line-height:1.5; }
+  .result-list .ok { color:#067a55; font-weight:700; }
+  .result-list .sk { color:#b03a2e; }
+  footer { text-align:center; color:#9fd4bf; font-size:13px; padding:0 16px 26px; position:relative; z-index:1; }
+  footer a { color:#ffd166; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  .chip { border:2px solid #0b3d2e; background:#fff; color:#0b3d2e; border-radius:20px;
+    padding:8px 14px; font:700 14.5px 'Rubik','Noto Sans Myanmar',sans-serif; cursor:pointer; }
+  .chip.on { background:#0b3d2e; color:#ffd166; }
+  .chip .n { opacity:.75; font-weight:600; font-size:12.5px; }
+  .filter-row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .filter-row .mini { border:2px solid #0b3d2e; background:#fff; color:#0b3d2e; border-radius:16px;
+    padding:5px 12px; font:800 13px 'Rubik','Noto Sans Myanmar',sans-serif; cursor:pointer; }
+  .step-row { display:flex; justify-content:space-between; align-items:center; padding:8px 0;
+    border-top:1px solid #e7dcc3; font-size:15.5px; font-weight:600; }
+  .stepper { display:flex; align-items:center; gap:10px; }
+  .stepper button { width:38px; height:38px; border-radius:50%; border:2px solid #0b3d2e; background:#fff;
+    color:#0b3d2e; font:800 20px 'Rubik',sans-serif; cursor:pointer; }
+  .stepper b { min-width:30px; text-align:center; font-size:19px; }
+  #turn-line { text-align:center; font-weight:800; color:#ffd166; font-size:16px; min-height:22px; }
+  .result-list .pscore { color:#173b2f; font-weight:800; border-bottom:1px solid #e7dcc3; padding:2px 0; }
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+
+<!-- HOME -->
+<section class="screen" id="screen-home">
+  <div class="topbar">
+    <a href="index.html">← Amhantone</a>
+    <div class="tools">
+      <button class="toolbtn" id="lang-btn" type="button">🌐 MM</button>
+      <button class="toolbtn" id="sound-btn" type="button" title="Sound">🔊</button>
+      <button class="toolbtn" id="fs-btn" type="button" title="Full screen">⛶</button>
+    </div>
+  </div>
+  <h1>🎄 Who Am I? 2</h1>
+  <p class="subtitle" data-i18n="subtitle">Christmas Event 2026 · December 20</p>
+  <p class="howline">
+    <span data-i18n="howline">Hold the phone on your forehead. Friends give clues. Tilt the phone</span>
+    <b class="up">⬆ <span data-i18n="up">UP = correct</span></b> ·
+    <b class="down">⬇ <span data-i18n="down">DOWN = skip</span></b>
+  </p>
+  <div class="cats" id="cats"></div>
+  <p class="note" data-i18n="note">Cards don't repeat until you reset a category (↺). Burmese food list is still growing — more coming soon!</p>
+</section>
+
+<!-- READY -->
+<section class="screen" id="screen-ready" hidden>
+  <div class="topbar"><a href="#" id="ready-back">← <span data-i18n="categories">Categories</span></a></div>
+  <div class="ready-card">
+    <h2 id="ready-title"></h2>
+    <p class="sub mm" id="ready-sub"></p>
+    <ol class="steps">
+      <li><span data-i18n="step1">Hold the phone on your forehead, screen facing your friends.</span></li>
+      <li><span data-i18n="step2">Friends give clues — but don't say the name!</span></li>
+    </ol>
+    <div id="sub-filter" hidden>
+      <div class="filter-row">
+        <div class="seg-label" style="margin-top:6px"><span data-i18n="subcategories">Subcategories</span> <span id="sub-count"></span></div>
+        <div><button type="button" class="mini" id="sub-all" data-i18n="selectAll">Select all</button>
+        <button type="button" class="mini" id="sub-clear" data-i18n="clearAll">Clear</button></div>
+      </div>
+      <div class="chips" id="sub-chips"></div>
+    </div>
+    <div class="seg-label" data-i18n="gameMode">Game mode</div>
+    <div class="seg" id="mode-seg">
+      <button type="button" data-mode="rounds" class="on" data-i18n="modeRounds">Players &amp; Rounds</button>
+      <button type="button" data-mode="timed" data-i18n="modeTimed">Timed</button>
+    </div>
+    <div id="rounds-setup">
+      <div class="step-row"><span data-i18n="players">Players</span>
+        <span class="stepper"><button type="button" data-step="players|-1">−</button><b id="n-players">8</b><button type="button" data-step="players|1">+</button></span></div>
+      <div class="step-row"><span data-i18n="rounds">Rounds</span>
+        <span class="stepper"><button type="button" data-step="rounds|-1">−</button><b id="n-rounds">5</b><button type="button" data-step="rounds|1">+</button></span></div>
+      <div class="step-row"><span data-i18n="questionsPerRound">Questions per round</span>
+        <span class="stepper"><button type="button" data-step="questions|-1">−</button><b id="n-questions">1</b><button type="button" data-step="questions|1">+</button></span></div>
+      <p class="note" style="color:#5a7267;margin-top:8px" id="total-q"></p>
+    </div>
+    <div class="tilt-demo">
+      <div class="tilt-up">⬆ <span data-i18n="tiltUp">Tilt UP = Correct</span> ✓</div>
+      <div class="tilt-down">⬇ <span data-i18n="tiltDown">Tilt DOWN = Skip</span> ↷</div>
+    </div>
+    <div id="tilt-meter"></div>
+    <div id="tilt-status" style="text-align:center;font-size:13.5px;color:#5a7267;min-height:19px"></div>
+    <button type="button" class="big-btn" id="enable-tilt-btn" hidden style="background:#ffd166;color:#0b3d2e">📱 <span data-i18n="enableTilt">Enable tilt</span></button>
+    <div style="text-align:center"><button type="button" class="toolbtn" id="calibrate-btn" style="background:#0b3d2e;color:#ffd166;border:none">◎ <span data-i18n="calibrate">Set this as upright</span></button></div>
+    <div class="seg-label" data-i18n="sensitivity">Tilt sensitivity</div>
+    <div class="seg" id="sens-seg">
+      <button type="button" data-deg="26" data-i18n="gentle">Gentle</button>
+      <button type="button" data-deg="32" class="on" data-i18n="normal">Normal</button>
+      <button type="button" data-deg="40" data-i18n="strong">Strong</button>
+    </div>
+    <div id="timer-setup" hidden><div class="seg-label" data-i18n="roundTime">Round time</div>
+    <div class="seg" id="timer-seg">
+      <button type="button" data-sec="60" class="on">60s</button>
+      <button type="button" data-sec="90">90s</button>
+      <button type="button" data-sec="120">120s</button>
+      <button type="button" data-sec="0">∞</button>
+    </div></div>
+    <div class="checkrow"><span data-i18n="reverse">Tilt feels reversed?</span><button type="button" id="reverse-btn">OFF</button></div>
+    <button class="big-btn btn-start" id="start-btn" type="button">▶ <span data-i18n="start">Start</span></button>
+    <p class="note" style="color:#5a7267" id="ready-note"></p>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="screen" id="screen-count" hidden>
+  <div id="count-num">3</div>
+  <p><span data-i18n="getReady">Get ready… hold the phone on your forehead!</span></p>
+</section>
+
+<!-- PLAY -->
+<section class="screen" id="screen-play" hidden>
+  <div class="play-top">
+    <div id="timer">60</div>
+    <div id="tilt-ind" title="tilt">● 0°</div>
+    <div id="score-line"><span class="ok">✓ <span id="score-ok">0</span></span> &nbsp; <span class="sk">↷ <span id="score-skip">0</span></span></div>
+    <button id="pause-btn" type="button">⏸</button>
+  </div>
+  <div id="turn-line"></div>
+  <div id="timer-bar-wrap"><div id="timer-bar"></div></div>
+  <div id="card">
+    <div id="card-img-wrap"><div id="card-fallback" hidden></div><img id="card-img" alt=""></div>
+    <div id="card-text">
+      <div id="card-sub"></div>
+      <div id="card-name"></div>
+    </div>
+  </div>
+  <div class="play-btns">
+    <button id="btn-skip" type="button">⬇ <span data-i18n="skip">SKIP</span><small data-i18n="tiltDownSmall">tilt down</small></button>
+    <button id="btn-correct" type="button">⬆ <span data-i18n="correct">CORRECT</span><small data-i18n="tiltUpSmall">tilt up</small></button>
+  </div>
+  <div id="tilt-hint"></div>
+</section>
+
+<div id="flash" hidden><div class="big" id="flash-icon">✓</div><div class="word" id="flash-word">CORRECT</div></div>
+
+<!-- PASS PHONE -->
+<div class="overlay" id="pass-overlay" hidden>
+  <div class="box">
+    <h2 id="pass-title">Player 1</h2>
+    <p data-i18n="passPhone">Pass the phone — hold it on your forehead!</p>
+    <button class="big-btn btn-start" id="pass-btn" type="button">▶ <span data-i18n="imReady">I'm ready</span></button>
+  </div>
+</div>
+
+<!-- PAUSE -->
+<div class="overlay" id="pause-overlay" hidden>
+  <div class="box">
+    <h2>⏸ <span data-i18n="paused">Paused</span></h2>
+    <button class="big-btn btn-start" id="resume-btn" type="button">▶ <span data-i18n="resume">Resume</span></button>
+    <button class="big-btn btn-ghost" id="end-btn" type="button"><span data-i18n="endRound">End round</span></button>
+    <button class="big-btn btn-ghost" id="quit-btn" type="button"><span data-i18n="categories">Categories</span></button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div class="overlay" id="results-overlay" hidden>
+  <div class="box">
+    <h2 id="results-title">⏰ <span data-i18n="timesUp">Time's up!</span></h2>
+    <div id="results-score">0</div>
+    <div data-i18n="correctCount">correct</div>
+    <div class="result-list" id="result-list"></div>
+    <button class="big-btn btn-start" id="again-btn" type="button">↻ <span data-i18n="playAgain">Play again</span></button>
+    <button class="big-btn btn-ghost" id="change-btn" type="button"><span data-i18n="changeCat">Change category</span></button>
+  </div>
+</div>
+
+<footer>🎅 <span data-i18n="footer">Who Am I? · Christmas Event 2026</span> · <a href="index.html">amhantone.me</a> · v1</footer>
+
+<script src="whoami2-data.js?v=1"></script>
+<script>
+(function () {
+  "use strict";
+  var CATS = [
+    { id: "fictional-characters", icon: "🎭", en: "Fictional Characters", mm: "စိတ်ကူးယဉ် ဇာတ်ကောင်များ" },
+    { id: "famous-humans",        icon: "⭐", en: "Famous Humans",        mm: "နာမည်ကြီး လူများ" },
+    { id: "anime-characters",     icon: "🌸", en: "Anime Characters",     mm: "အန်နီမေး ဇာတ်ကောင်များ" },
+    { id: "anime-titles",         icon: "📺", en: "Anime Titles",         mm: "အန်နီမေး ခေါင်းစဉ်များ" },
+    { id: "cartoon-titles",       icon: "🎬", en: "Cartoon Titles",       mm: "ကာတွန်း ခေါင်းစဉ်များ" },
+    { id: "burmese-words",        icon: "🍡", en: "Burmese Words · Food", mm: "မြန်မာ စကားလုံးများ · အစားအစာ" },
+    { id: "numbers",              icon: "🔢", en: "Numbers 1–150",        mm: "ဂဏန်းများ ၁–၁၅၀" },
+    { id: "events",               icon: "🎉", en: "Events",               mm: "ဖြစ်ရပ်များ" },
+    { id: "hour-time",            icon: "🕐", en: "Hour / Time",          mm: "နာရီ / အချိန်" },
+    { id: "burmese-celebrities",  icon: "🇲🇲", en: "Burmese Celebrities",  mm: "မြန်မာ နာမည်ကြီးများ" }
+  ];
+  var SUB_MM = {
+    "Singers":"အဆိုတော်များ", "Actors":"သရုပ်ဆောင်များ", "Sports":"အားကစား",
+    "Political & Historical Figures":"နိုင်ငံရေးနှင့် သမိုင်းဝင် ပုဂ္ဂိုလ်များ",
+    "Other Famous People":"အခြား နာမည်ကြီးများ",
+    "Historical Events":"သမိုင်းဝင် ဖြစ်ရပ်များ",
+    "Festivals & Celebrations":"ပွဲတော်များနှင့် အခမ်းအနားများ",
+    "Life Events":"ဘဝဖြစ်ရပ်များ",
+    "Sports & Cultural Events":"အားကစားနှင့် ယဉ်ကျေးမှုပွဲများ",
+    "Superheroes":"စူပါဟီးရိုးများ", "Classic Characters":"ဂန္ထဝင် ဇာတ်ကောင်များ",
+    "Movie Characters":"ရုပ်ရှင် ဇာတ်ကောင်များ", "Video Game Characters":"ဂိမ်း ဇာတ်ကောင်များ",
+    "Religious and Other Figures":"ဘာသာရေးနှင့် အခြား ပုဂ္ဂိုလ်များ",
+    "Burmese Food":"မြန်မာ အစားအစာ"
+  };
+  function subLabel(sub) { return lang === "my" ? (SUB_MM[sub] || sub) : sub; }
+  var I18N = {
+    en: { subtitle:"Christmas Event 2026 · December 20", howline:"Hold the phone on your forehead. Friends give clues. Tilt the phone",
+      up:"UP = correct", down:"DOWN = skip", note:"Cards don't repeat until you reset a category (↺). Burmese food list is still growing — more coming soon!",
+      categories:"Categories", step1:"Hold the phone on your forehead, screen facing your friends.",
+      step2:"Friends give clues — but don't say the name!", tiltUp:"Tilt UP = Correct", tiltDown:"Tilt DOWN = Skip",
+      roundTime:"Round time", reverse:"Tilt feels reversed?", start:"Start",
+      getReady:"Get ready… hold the phone on your forehead!", skip:"SKIP", correct:"CORRECT",
+      paused:"Paused", resume:"Resume", endRound:"End round", timesUp:"Time's up!", deckDone:"Deck finished!",
+      correctCount:"correct", roundOver:"Round over!", playAgain:"Play again", changeCat:"Change category",
+      cards:"cards", left:"left", reset:"↺ Reset",
+      tiltTry:"Try tilting the phone now to test ⬆⬇", tiltNo:"No tilt sensor here — use the big buttons / swipe / arrow keys.",
+      tiltTap:"Tap Start and allow motion access to use tilt.",
+      freshDeck:"All cards used — deck reshuffled fresh! 🎉",
+      calibrate:"Set this as upright", sensitivity:"Tilt sensitivity",
+      gentle:"Gentle", normal:"Normal", strong:"Strong", neutral:"neutral",
+      tiltUpSmall:"tilt up", tiltDownSmall:"tilt down", tiltHint:"Tilt not detected — tap the buttons", enableTilt:"Enable tilt",
+      sensorLive:"Sensor live ✓", sensorWait:"Checking sensor…",
+      sensorBlocked:"No sensor data — open this page in Safari (not inside another app)",
+      subcategories:"Subcategories", selectAll:"Select all", clearAll:"Clear",
+      gameMode:"Game mode", modeRounds:"Players & Rounds", modeTimed:"Timed",
+      players:"Players", rounds:"Rounds", questionsPerRound:"Questions per round",
+      totalQuestions:"questions in total", player:"Player", round:"Round",
+      passPhone:"Pass the phone — hold it on your forehead!", imReady:"I'm ready",
+      gameOver:"Game over!", pickOneSub:"Pick at least one subcategory to start.",
+      sensorDenied:"Motion access denied — in Safari tap AA → Website Settings → Motion & Orientation Access → Allow, then reload", footer:"Who Am I? 2 · Christmas Event 2026" },
+    my: { subtitle:"၂၀၂၆ ခရစ္စမတ် ပွဲတော် · ဒီဇင်ဘာ ၂၀", howline:"ဖုန်းကို နဖူးမှာ ကပ်ထားပါ။ သူငယ်ချင်းတွေက အရိပ်အမြွက် ပေးပါ။ ဖုန်းကို",
+      up:"အပေါ်စောင်း = မှန်", down:"အောက်စောင်း = ကျော်", note:"↺ ပြန်မစမချင်း ကတ်တွေ မထပ်ပါဘူး။ မြန်မာအစားအစာ စာရင်းက တိုးလာဦးမှာပါ!",
+      categories:"အမျိုးအစားများ", step1:"ဖုန်းကို နဖူးမှာ ကပ်ထားပါ၊ မျက်နှာပြင်က သူငယ်ချင်းတွေဘက်ကို လှည့်ထားပါ။",
+      step2:"သူငယ်ချင်းတွေက အရိပ်အမြွက် ပေးပါ — နာမည်ကို မပြောပါနဲ့!", tiltUp:"အပေါ်စောင်း = မှန်", tiltDown:"အောက်စောင်း = ကျော်",
+      roundTime:"ကစားချိန်", reverse:"စောင်းတာ ပြောင်းပြန်ဖြစ်နေလား?", start:"စတင်ပါ",
+      getReady:"အသင့်ပြင်ပါ… ဖုန်းကို နဖူးမှာ ကပ်ထားပါ!", skip:"ကျော်", correct:"မှန်",
+      paused:"ခဏရပ်ထားသည်", resume:"ဆက်ကစားပါ", endRound:"အဆုံးသတ်ပါ", timesUp:"အချိန် ပြည့်ပါပြီ!", deckDone:"ကတ်ကုန်ပါပြီ!",
+      correctCount:"မှန်", roundOver:"ပွဲပြီးပါပြီ!", playAgain:"ထပ်ကစားပါ", changeCat:"အမျိုးအစား ပြောင်းပါ",
+      cards:"ကတ်", left:"ကျန်", reset:"↺ ပြန်စ",
+      tiltTry:"ဖုန်းကို စောင်းကြည့်ပြီး စမ်းပါ ⬆⬇", tiltNo:"ဒီဖုန်းမှာ စောင်းတာ မရပါ — ခလုတ်ကြီးတွေ / ပွတ်ဆွဲတာ သုံးပါ။",
+      tiltTap:"စောင်းတာ သုံးဖို့ စတင်ပါ ကို နှိပ်ပြီး ခွင့်ပြုပါ။",
+      freshDeck:"ကတ်အားလုံး သုံးပြီးပြီ — အသစ်ပြန်မွှေလိုက်ပါပြီ! 🎉",
+      calibrate:"ဒီအနေအထားကို မတ်တပ်အဖြစ် သတ်မှတ်ပါ", sensitivity:"စောင်းအာရုံခံနိုင်စွမ်း",
+      gentle:"ပျော့", normal:"ပုံမှန်", strong:"ပြင်း", neutral:"အလယ်",
+      tiltUpSmall:"အပေါ်စောင်း", tiltDownSmall:"အောက်စောင်း", tiltHint:"စောင်းတာ မတွေ့ပါ — ခလုတ်တွေ နှိပ်ပါ", enableTilt:"စောင်းတာ ဖွင့်ပါ",
+      sensorLive:"အာရုံခံကိရိယာ အလုပ်လုပ်နေသည် ✓", sensorWait:"အာရုံခံကိရိယာ စစ်နေသည်…",
+      sensorBlocked:"အာရုံခံ အချက်အလက် မရပါ — ဒီစာမျက်နှာကို Safari မှာ ဖွင့်ပါ",
+      subcategories:"အမျိုးအစားခွဲများ", selectAll:"အားလုံးရွေး", clearAll:"ရှင်းပါ",
+      gameMode:"ကစားနည်း", modeRounds:"ကစားသမားနှင့် အလှည့်", modeTimed:"အချိန်သတ်မှတ်",
+      players:"ကစားသမား", rounds:"အလှည့်", questionsPerRound:"အလှည့်တိုင်း မေးခွန်း",
+      totalQuestions:"မေးခွန်း စုစုပေါင်း", player:"ကစားသမား", round:"အလှည့်",
+      passPhone:"ဖုန်းကို လက်ဆင့်ကမ်းပါ — နဖူးမှာ ကပ်ထားပါ!", imReady:"အသင့်ဖြစ်ပြီ",
+      gameOver:"ပွဲပြီးပါပြီ!", pickOneSub:"စတင်ဖို့ အမျိုးအစားခွဲ အနည်းဆုံး တစ်ခု ရွေးပါ။",
+      sensorDenied:"ခွင့်ပြုချက် ငြင်းထားသည် — Safari မှာ AA → Website Settings → Motion & Orientation Access → Allow လုပ်ပြီး ပြန်ဖွင့်ပါ", footer:"ငါ ဘယ်သူလဲ? ၂ · ၂၀၂၆ ခရစ္စမတ် ပွဲတော်" }
+  };
+  var lang = localStorage.getItem("whoami2-lang") || "en";
+  var soundOn = localStorage.getItem("whoami2-sound") !== "off";
+  var reverseTilt = localStorage.getItem("whoami2-reverse2") === "on";
+  function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- data ---------- */
+  function poolFor(catId) {
+    if (catId === "numbers") {
+      var arr = [];
+      for (var i = 1; i <= 150; i++) arr.push({ id: "numbers-" + i, name: String(i), category: "numbers", subcategory: "Numbers", image: "" });
+      return arr;
+    }
+    if (catId === "hour-time") {
+      var times = [];
+      ["AM", "PM"].forEach(function (ap) {
+        for (var h = 1; h <= 12; h++) [0, 15, 30, 45].forEach(function (m) {
+          var label = h + ":" + (m === 0 ? "00" : m) + " " + ap;
+          times.push({ id: "time-" + label.replace(/[: ]/g, "-"), name: label,
+                       category: "hour-time", subcategory: "Hour / Time", image: "" });
+        });
+      });
+      return times;
+    }
+    return (window.WHOAMI_ENTRIES || []).filter(function (e) { return e.category === catId; });
+  }
+  function usedSet(catId) {
+    try { return new Set(JSON.parse(localStorage.getItem("whoami2-used-" + catId) || "[]")); }
+    catch (e) { return new Set(); }
+  }
+  function saveUsed(catId, set) { localStorage.setItem("whoami2-used-" + catId, JSON.stringify(Array.from(set))); }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+
+  /* ---------- snow ---------- */
+  (function snow() {
+    var box = $("snow"), glyphs = ["❄", "❅", "✻", "•"];
+    for (var i = 0; i < 36; i++) {
+      var s = document.createElement("span");
+      s.textContent = glyphs[i % glyphs.length];
+      s.style.left = (Math.random() * 100) + "vw";
+      s.style.fontSize = (10 + Math.random() * 16) + "px";
+      s.style.animationDuration = (9 + Math.random() * 12) + "s";
+      s.style.animationDelay = (-Math.random() * 14) + "s";
+      box.appendChild(s);
+    }
+  })();
+
+  /* ---------- sound ---------- */
+  var audioCtx = null;
+  function beep(freq, dur, delay, type) {
+    if (!soundOn) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type || "sine"; o.frequency.value = freq;
+      var start = audioCtx.currentTime + (delay || 0);
+      g.gain.setValueAtTime(0.22, start);
+      g.gain.exponentialRampToValueAtTime(0.001, start + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(start); o.stop(start + dur + 0.02);
+    } catch (e) {}
+  }
+  function sndCorrect() { beep(880, .14, 0); beep(1318, .22, .11); }
+  function sndSkip() { beep(330, .18, 0, "triangle"); beep(220, .24, .12, "triangle"); }
+  function sndCount(last) { beep(last ? 1046 : 587, last ? .35 : .16, 0); }
+  function sndEnd() { [523, 659, 784, 1046].forEach(function (f, i) { beep(f, .3, i * .16); }); }
+  function buzz(p) { if (navigator.vibrate) navigator.vibrate(p); }
+
+  /* ---------- screens ---------- */
+  var screens = ["screen-home", "screen-ready", "screen-count", "screen-play"];
+  function show(id) { screens.forEach(function (s) { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+
+  function renderCats() {
+    var wrap = $("cats"); wrap.innerHTML = "";
+    CATS.forEach(function (c) {
+      var pool = poolFor(c.id), used = usedSet(c.id);
+      var left = pool.filter(function (e) { return !used.has(e.id); }).length;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "cat";
+      b.innerHTML = '<div class="icon">' + c.icon + '</div>' +
+        '<div class="name">' + (lang === "my" ? c.mm : c.en) + '</div>' +
+        '<div class="meta"><span>' + pool.length + " " + t("cards") + " · " + left + " " + t("left") + '</span></div>';
+      var meta = b.querySelector(".meta");
+      var r = document.createElement("span");
+      r.className = "reset"; r.textContent = t("reset"); r.setAttribute("role", "button");
+      r.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        localStorage.removeItem("whoami2-used-" + c.id);
+        renderCats();
+      });
+      meta.appendChild(r);
+      b.addEventListener("click", function () { openReady(c); });
+      wrap.appendChild(b);
+    });
+  }
+  function applyLang() {
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+    $("lang-btn").textContent = lang === "en" ? "🌐 MM" : "🌐 EN";
+    renderCats();
+  }
+  $("lang-btn").addEventListener("click", function () {
+    lang = lang === "en" ? "my" : "en";
+    localStorage.setItem("whoami2-lang", lang); applyLang();
+  });
+  $("sound-btn").textContent = soundOn ? "🔊" : "🔇";
+  $("sound-btn").addEventListener("click", function () {
+    soundOn = !soundOn; localStorage.setItem("whoami2-sound", soundOn ? "on" : "off");
+    $("sound-btn").textContent = soundOn ? "🔊" : "🔇"; if (soundOn) sndCorrect();
+  });
+  if (!document.documentElement.requestFullscreen) $("fs-btn").hidden = true;
+  $("fs-btn").addEventListener("click", function () {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen().catch(function () {});
+  });
+
+  /* ---------- tilt ----------
+     Two sensor sources, same angle: devicemotion (gravity z; iPhone Safari
+     reports it with the OPPOSITE sign, face-up = -9.8, so flip on iOS) and
+     deviceorientation (beta/gamma) as fallback — some in-app browsers
+     deliver one but not the other. iOS Safari gates both behind
+     requestPermission() inside a tap; in-app WebViews may expose neither
+     the permission API nor events, hence the status line + Safari hint.
+     Smoothing, shake rejection, calibrated upright baseline (median of
+     the countdown's last 900ms), held-past-threshold, return-to-neutral. */
+  var tiltState = "unknown"; // unknown | needs-permission | live | unavailable | denied
+  var tiltSeen = false, tiltGranted = false;
+  var IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+               (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var tiltDeg = parseInt(localStorage.getItem("whoami2-tilt-deg3") || "32", 10);
+  var tilt = { init: false, angle: 0, baseline: 0, delta: 0,
+               armed: false, neutralSince: 0, overDir: 0, overSince: 0,
+               samples: [], calibrating: false, notArmedSince: 0,
+               lastEvent: 0, lastMotion: 0, lastOrient: 0 };
+  function clampBaseline(v) { return Math.max(-22, Math.min(22, v)); }
+  function calibrateTilt() {
+    var now = Date.now();
+    var recent = tilt.samples.filter(function (x) { return now - x.t < 900; })
+                             .map(function (x) { return x.angle; }).sort(function (a, b) { return a - b; });
+    tilt.baseline = clampBaseline(recent.length ? recent[Math.floor(recent.length / 2)] : tilt.angle);
+    tilt.calibrating = false; tilt.samples = [];
+    tilt.armed = false; tilt.neutralSince = 0; tilt.overDir = 0; tilt.notArmedSince = now;
+  }
+  function processTiltAngle(rawAngle, dt) {
+    var alpha = Math.min(0.5, Math.max(0.05, dt / (dt + 120))); // low-pass ~120ms
+    if (!tilt.init) { tilt.angle = rawAngle; tilt.init = true; }
+    else tilt.angle += alpha * (rawAngle - tilt.angle);
+    if (tilt.calibrating) { tilt.samples.push({ t: Date.now(), angle: tilt.angle }); if (tilt.samples.length > 200) tilt.samples.shift(); }
+    var delta = tilt.angle - tilt.baseline;
+    if (reverseTilt) delta = -delta;
+    tilt.delta = delta;
+    var now = Date.now();
+    if (playing && tilt.armed && Math.abs(delta) < 8)
+      tilt.baseline += 0.002 * (tilt.angle - tilt.baseline);
+    if (playing && !tilt.armed) {
+      if (!tilt.notArmedSince) tilt.notArmedSince = now;
+      else if (now - tilt.notArmedSince > 1200 && Math.abs(delta) >= 13)
+        tilt.baseline += 0.02 * (tilt.angle - tilt.baseline);
+    } else tilt.notArmedSince = 0;
+    if (Math.abs(delta) < 13) {
+      if (!tilt.neutralSince) tilt.neutralSince = now;
+      if (now - tilt.neutralSince >= 250) tilt.armed = true;
+      tilt.overDir = 0;
+    } else tilt.neutralSince = 0;
+    updateTiltMeter(delta);
+    if (playing) {
+      var ind = $("tilt-ind");
+      ind.textContent = (tilt.armed ? "● " : "○ ") + Math.round(delta) + "°";
+      ind.className = tilt.armed ? "armed" : "";
+      ind.id = "tilt-ind";
+    }
+    if (!playing || paused || lockInput || !tilt.armed) return;
+    var dir = delta > tiltDeg ? 1 : delta < -tiltDeg ? -1 : 0;
+    if (!dir) { tilt.overDir = 0; return; }
+    if (tilt.overDir !== dir) { tilt.overDir = dir; tilt.overSince = now; return; }
+    if (now - tilt.overSince >= 220) {
+      tilt.armed = false; tilt.overDir = 0; tilt.neutralSince = 0;
+      answer(dir > 0); // tilt UP = correct, tilt DOWN = skip
+    }
+  }
+  function onMotion(ev) {
+    var a = ev.accelerationIncludingGravity;
+    if (!a || a.x === null || a.z === null || a.z === undefined) return;
+    var mag = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z);
+    if (mag < 6.5 || mag > 13.5) return; // shake / free-fall: ignore
+    tiltSeen = true; tiltState = "live";
+    tilt.lastEvent = tilt.lastMotion = Date.now();
+    var z = a.z * (9.8 / mag) * (IS_IOS ? -1 : 1); // face-up = +9.8
+    var raw = Math.asin(Math.max(-1, Math.min(1, z / 9.8))) * 180 / Math.PI;
+    processTiltAngle(raw, (ev.interval && ev.interval > 0) ? ev.interval : 16);
+  }
+  function onOrientation(ev) {
+    if (ev.beta === null || ev.beta === undefined || ev.gamma === null || ev.gamma === undefined) return;
+    var now = Date.now();
+    if (now - tilt.lastMotion < 400) return; // motion source is alive, prefer it
+    tiltSeen = true; tiltState = "live"; tilt.lastEvent = now;
+    var b = ev.beta * Math.PI / 180, g = ev.gamma * Math.PI / 180;
+    var raw = Math.asin(Math.max(-1, Math.min(1, Math.cos(b) * Math.cos(g)))) * 180 / Math.PI;
+    var dt = tilt.lastOrient ? Math.min(100, now - tilt.lastOrient) : 16;
+    tilt.lastOrient = now;
+    processTiltAngle(raw, dt);
+  }
+  function updateTiltMeter(delta) {
+    if ($("screen-ready").hidden) return;
+    var m = $("tilt-meter"), deg = Math.round(delta);
+    if (delta > tiltDeg) { m.textContent = "⬆ " + t("correct") + " ✓ +" + deg + "°"; m.className = "good"; }
+    else if (delta < -tiltDeg) { m.textContent = "⬇ " + t("skip") + " ↷ " + deg + "°"; m.className = "skip"; }
+    else { m.textContent = t("tiltTry") + " (" + (deg > 0 ? "+" : "") + deg + "° " + t("neutral") + ")"; m.className = ""; }
+  }
+  var tiltListenersAdded = false;
+  function addTiltListeners() {
+    if (tiltListenersAdded) return; tiltListenersAdded = true;
+    window.addEventListener("devicemotion", onMotion);
+    window.addEventListener("deviceorientation", onOrientation);
+  }
+  function needsPermission() {
+    return (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") ||
+           (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function");
+  }
+  // Must be called directly inside a tap handler on iOS Safari.
+  function initTilt() {
+    if (typeof DeviceMotionEvent === "undefined" && typeof DeviceOrientationEvent === "undefined") {
+      tiltState = "unavailable"; refreshReadyNote(); return Promise.resolve(false);
+    }
+    if (needsPermission() && !tiltGranted) {
+      tiltState = "needs-permission"; refreshReadyNote();
+      var reqs = [];
+      if (typeof DeviceMotionEvent !== "undefined" && DeviceMotionEvent.requestPermission)
+        reqs.push(DeviceMotionEvent.requestPermission());
+      if (typeof DeviceOrientationEvent !== "undefined" && DeviceOrientationEvent.requestPermission)
+        reqs.push(DeviceOrientationEvent.requestPermission());
+      return Promise.all(reqs.map(function (p) { return p.catch(function () { return "denied"; }); }))
+        .then(function (res) {
+          if (res.indexOf("granted") !== -1) {
+            tiltGranted = true; addTiltListeners(); tiltState = "live";
+            refreshReadyNote(); return true;
+          }
+          tiltState = "denied"; refreshReadyNote(); return false;
+        });
+    }
+    addTiltListeners();
+    if (tiltState !== "live") tiltState = "unknown";
+    setTimeout(refreshReadyNote, 2000);
+    refreshReadyNote();
+    return Promise.resolve(true);
+  }
+  function refreshReadyNote() {
+    var st = $("tilt-status"), btn = $("enable-tilt-btn");
+    if (!st || !btn) return;
+    if (tiltSeen) { st.textContent = t("sensorLive"); btn.hidden = true; }
+    else if (tiltState === "denied") { st.textContent = t("sensorDenied"); btn.hidden = false; }
+    else if (tiltState === "needs-permission") { st.textContent = t("tiltTap"); btn.hidden = false; }
+    else if (tiltState === "unavailable") { st.textContent = t("sensorBlocked"); btn.hidden = true; }
+    else if (Date.now() - tilt.lastEvent > 2000 && tiltListenersAdded) {
+      st.textContent = t("sensorBlocked"); btn.hidden = !needsPermission();
+    } else { st.textContent = t("sensorWait"); btn.hidden = !needsPermission(); }
+    if (!$("screen-ready").hidden && !tiltSeen) $("tilt-meter").textContent = "";
+  }
+
+  /* ---------- game state ---------- */
+  var currentCat = null, roundSeconds = 60;
+  var selectedSubs = null; // Set of subcategory names, null = all
+  var gameMode = "rounds"; // rounds (players x rounds x questions) | timed
+  var setup = { players: 8, rounds: 5, questions: 1 };
+  function totalQuestions() { return setup.players * setup.rounds * setup.questions; }
+  function turnOf(answered) {
+    var block = Math.floor(answered / setup.questions);
+    return { player: (block % setup.players) + 1, round: Math.floor(block / setup.players) + 1 };
+  }
+  var deck = [], deckIdx = 0, current = null, deckReady = false;
+  var playing = false, paused = false, lockInput = false;
+  var timeLeft = 0, timerInt = null, results = [], wakeLock = null;
+
+  function openReady(cat) {
+    currentCat = cat;
+    $("ready-title").textContent = cat.icon + " " + (lang === "my" ? cat.mm : cat.en);
+    $("ready-sub").textContent = "";
+    $("ready-note").textContent = "";
+    selectedSubs = null; renderSubFilter(); syncSetup();
+    buildDeck(); deckReady = true; preloadNext(); syncSensSeg();
+    setTimeout(function () { if (!$("screen-ready").hidden && tiltSeen) calibrateTilt(); }, 700);
+    updateReverseBtn();
+    show("screen-ready");
+    if (needsPermission() && !tiltGranted) { tiltState = "needs-permission"; refreshReadyNote(); }
+    else initTilt();
+  }
+  $("ready-back").addEventListener("click", function (e) { e.preventDefault(); show("screen-home"); renderCats(); });
+  function subsOf(catId) {
+    var seen = [], counts = {};
+    poolFor(catId).forEach(function (e) {
+      if (!counts[e.subcategory]) { counts[e.subcategory] = 0; seen.push(e.subcategory); }
+      counts[e.subcategory]++;
+    });
+    return seen.map(function (sub) { return { sub: sub, n: counts[sub] }; });
+  }
+  function renderSubFilter() {
+    var subs = subsOf(currentCat.id), box = $("sub-filter");
+    if (subs.length <= 1) { box.hidden = true; return; }
+    box.hidden = false;
+    if (!selectedSubs) selectedSubs = new Set(subs.map(function (x) { return x.sub; }));
+    $("sub-count").textContent = selectedSubs.size + "/" + subs.length;
+    var wrap = $("sub-chips"); wrap.innerHTML = "";
+    subs.forEach(function (x) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip" + (selectedSubs.has(x.sub) ? " on" : "");
+      b.innerHTML = "";
+      b.appendChild(document.createTextNode(subLabel(x.sub) + " "));
+      var n = document.createElement("span"); n.className = "n"; n.textContent = x.n;
+      b.appendChild(n);
+      b.addEventListener("click", function () {
+        if (selectedSubs.has(x.sub)) selectedSubs.delete(x.sub); else selectedSubs.add(x.sub);
+        renderSubFilter(); buildDeck(); deckReady = true; preloadNext();
+      });
+      wrap.appendChild(b);
+    });
+  }
+  $("sub-all").addEventListener("click", function () {
+    selectedSubs = new Set(subsOf(currentCat.id).map(function (x) { return x.sub; }));
+    renderSubFilter(); buildDeck(); deckReady = true; preloadNext();
+  });
+  $("sub-clear").addEventListener("click", function () {
+    selectedSubs = new Set();
+    renderSubFilter(); buildDeck(); deckReady = true;
+  });
+  function syncSetup() {
+    $("n-players").textContent = setup.players;
+    $("n-rounds").textContent = setup.rounds;
+    $("n-questions").textContent = setup.questions;
+    $("total-q").textContent = setup.players + " × " + setup.rounds + " × " + setup.questions +
+      " = " + totalQuestions() + " " + t("totalQuestions");
+    $("rounds-setup").hidden = gameMode !== "rounds";
+    $("timer-setup").hidden = gameMode !== "timed";
+    $("mode-seg").querySelectorAll("button").forEach(function (x) {
+      x.classList.toggle("on", x.getAttribute("data-mode") === gameMode);
+    });
+  }
+  $("mode-seg").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    gameMode = b.getAttribute("data-mode"); syncSetup(); buildDeck(); deckReady = true; preloadNext();
+  });
+  $("rounds-setup").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-step]"); if (!b) return;
+    var parts = b.getAttribute("data-step").split("|"), key = parts[0], d = parseInt(parts[1], 10);
+    var max = key === "questions" ? 10 : 20;
+    setup[key] = Math.max(1, Math.min(max, setup[key] + d));
+    syncSetup(); buildDeck(); deckReady = true; preloadNext();
+  });
+  $("timer-seg").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    roundSeconds = parseInt(b.getAttribute("data-sec"), 10);
+    $("timer-seg").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+  });
+  function updateReverseBtn() {
+    var b = $("reverse-btn");
+    b.textContent = reverseTilt ? "ON" : "OFF";
+    b.classList.toggle("on", reverseTilt);
+  }
+  $("reverse-btn").addEventListener("click", function () {
+    reverseTilt = !reverseTilt;
+    localStorage.setItem("whoami2-reverse2", reverseTilt ? "on" : "off");
+    tilt.armed = false; tilt.neutralSince = 0; updateReverseBtn();
+  });
+
+  $("calibrate-btn").addEventListener("click", function () { calibrateTilt(); buzz(40); });
+  $("enable-tilt-btn").addEventListener("click", function () { initTilt(); });
+  $("sens-seg").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    tiltDeg = parseInt(b.getAttribute("data-deg"), 10);
+    localStorage.setItem("whoami2-tilt-deg3", String(tiltDeg));
+    $("sens-seg").querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+  });
+  function syncSensSeg() {
+    $("sens-seg").querySelectorAll("button").forEach(function (x) {
+      x.classList.toggle("on", parseInt(x.getAttribute("data-deg"), 10) === tiltDeg);
+    });
+  }
+  function buildDeck() {
+    var pool = poolFor(currentCat.id);
+    if (selectedSubs) pool = pool.filter(function (e) { return selectedSubs.has(e.subcategory); });
+    var used = usedSet(currentCat.id);
+    var fresh = pool.filter(function (e) { return !used.has(e.id); });
+    if (fresh.length === 0 && pool.length) {
+      localStorage.removeItem("whoami2-used-" + currentCat.id);
+      fresh = pool.slice();
+      $("ready-note").textContent = t("freshDeck");
+    }
+    deck = shuffle(fresh.slice()); deckIdx = 0;
+    if (gameMode === "rounds" && pool.length) {
+      var need = totalQuestions();
+      while (deck.length < need) deck = deck.concat(shuffle(pool.slice()));
+      deck = deck.slice(0, need);
+    }
+  }
+  function preloadNext() {
+    for (var i = deckIdx; i < Math.min(deckIdx + 12, deck.length); i++) {
+      if (deck[i].image) { var im = new Image(); im.src = deck[i].image; }
+    }
+  }
+  function displayName(e) {
+    if (lang === "my" && e.nameMm) return e.nameMm;
+    if (lang === "en" && e.nameEn) return e.nameEn;
+    return e.name;
+  }
+  function showCard() {
+    if (deckIdx >= deck.length) { endRound(true); return; }
+    current = deck[deckIdx++];
+    var used = usedSet(currentCat.id); used.add(current.id); saveUsed(currentCat.id, used);
+    var nameEl = $("card-name"), img = $("card-img"), fb = $("card-fallback");
+    nameEl.textContent = displayName(current);
+    nameEl.classList.toggle("number", currentCat.id === "numbers" || currentCat.id === "hour-time");
+    nameEl.classList.toggle("mm", /[\u1000-\u109F]/.test(displayName(current)));
+    $("card-sub").textContent = (currentCat.id === "numbers" || currentCat.id === "hour-time")
+      ? "" : subLabel(current.subcategory || "");
+    if (current.image) {
+      img.hidden = false; img.style.opacity = "0";
+      fb.hidden = false; fb.textContent = currentCat.icon;
+      img.onload = function () { img.style.opacity = "1"; fb.hidden = true; };
+      img.onerror = function () { img.hidden = true; fb.hidden = false; fb.textContent = currentCat.icon; };
+      img.src = current.image; img.alt = displayName(current);
+      if (img.complete && img.naturalWidth) { img.style.opacity = "1"; fb.hidden = true; }
+      $("card-img-wrap").style.display = "";
+    } else if (currentCat.id === "numbers" || currentCat.id === "hour-time") {
+      $("card-img-wrap").style.display = "none";
+    } else {
+      img.hidden = true; fb.hidden = false; fb.textContent = currentCat.icon;
+      $("card-img-wrap").style.display = "";
+    }
+    preloadNext();
+  }
+  function updateTurnLine() {
+    var el = $("turn-line");
+    if (gameMode !== "rounds" || !playing) { el.textContent = ""; return; }
+    var turn = turnOf(Math.min(results.length, totalQuestions() - 1));
+    el.textContent = t("round") + " " + turn.round + "/" + setup.rounds +
+      " · " + t("player") + " " + turn.player + "/" + setup.players +
+      " · " + (results.length + 1) + "/" + totalQuestions();
+    $("timer").textContent = turn.round + "·" + turn.player;
+    $("timer-bar").style.width = (results.length / totalQuestions() * 100) + "%";
+  }
+  function updateScore() {
+    $("score-ok").textContent = results.filter(function (r) { return r.ok; }).length;
+    $("score-skip").textContent = results.filter(function (r) { return !r.ok; }).length;
+  }
+  function updateTimer() {
+    var el = $("timer");
+    if (roundSeconds === 0) { el.textContent = "∞"; el.classList.remove("low"); $("timer-bar").style.width = "100%"; return; }
+    el.textContent = Math.max(0, Math.ceil(timeLeft));
+    el.classList.toggle("low", timeLeft <= 5.5);
+    $("timer-bar").style.width = Math.max(0, timeLeft / roundSeconds * 100) + "%";
+  }
+  function answer(ok) {
+    if (!playing || paused || lockInput || !current) return;
+    lockInput = true;
+    var turn = turnOf(results.length);
+    results.push({ name: displayName(current), ok: ok, player: turn.player, round: turn.round });
+    updateScore();
+    if (ok) { sndCorrect(); buzz(60); } else { sndSkip(); buzz([40, 40, 40]); }
+    var f = $("flash");
+    f.className = ok ? "correct" : "skip"; f.hidden = false;
+    $("flash-icon").textContent = ok ? "✓" : "↷";
+    $("flash-word").textContent = ok ? t("correct") : t("skip");
+    setTimeout(function () {
+      f.hidden = true; lockInput = false; tilt.armed = false; tilt.neutralSince = 0;
+      if (!playing || paused) return;
+      if (gameMode === "rounds") {
+        if (results.length >= totalQuestions()) { endRound(false, false, true); return; }
+        var prev = turnOf(results.length - 1), next = turnOf(results.length);
+        if (next.player !== prev.player || next.round !== prev.round) {
+          lockInput = true;
+          $("pass-title").textContent = t("player") + " " + next.player +
+            " · " + t("round") + " " + next.round;
+          $("pass-overlay").hidden = false;
+          return;
+        }
+      }
+      showCard(); updateTurnLine();
+    }, 650);
+  }
+  $("pass-btn").addEventListener("click", function () {
+    $("pass-overlay").hidden = true; lockInput = false;
+    tilt.armed = false; tilt.neutralSince = 0;
+    if (playing && !paused) { showCard(); updateTurnLine(); }
+  });
+  $("btn-correct").addEventListener("click", function () { answer(true); });
+  $("btn-skip").addEventListener("click", function () { answer(false); });
+  document.addEventListener("keydown", function (e) {
+    if (!playing) return;
+    if (e.key === "ArrowUp" || e.key === "ArrowRight") { e.preventDefault(); answer(true); }
+    else if (e.key === "ArrowDown" || e.key === "ArrowLeft") { e.preventDefault(); answer(false); }
+    else if (e.key === "Escape") togglePause();
+  });
+  var touchY = null;
+  $("screen-play").addEventListener("touchstart", function (e) { touchY = e.changedTouches[0].clientY; }, { passive: true });
+  $("screen-play").addEventListener("touchend", function (e) {
+    if (touchY === null) return;
+    var dy = e.changedTouches[0].clientY - touchY; touchY = null;
+    if (dy < -60) answer(true); else if (dy > 60) answer(false);
+  }, { passive: true });
+
+  function requestWake() {
+    if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (w) { wakeLock = w; }).catch(function () {});
+  }
+  function startRound() {
+    if (!deckReady) buildDeck();
+    deckReady = false;
+    results = []; updateScore();
+    tilt.calibrating = true; tilt.samples = [];
+    show("screen-count");
+    var n = 3; $("count-num").textContent = n; sndCount(false);
+    var iv = setInterval(function () {
+      n--;
+      if (n > 0) { $("count-num").textContent = n; sndCount(false); }
+      else {
+        clearInterval(iv); sndCount(true); buzz(80);
+        playing = true; paused = false; lockInput = false; calibrateTilt();
+        timeLeft = roundSeconds; if (gameMode === "timed") updateTimer();
+        show("screen-play"); showCard(); updateTurnLine(); requestWake();
+        $("tilt-hint").textContent = "";
+        setTimeout(function () {
+          if (playing && Date.now() - tilt.lastEvent > 3000) $("tilt-hint").textContent = t("tiltHint");
+        }, 3500);
+        clearInterval(timerInt);
+        if (gameMode === "timed" && roundSeconds > 0) {
+          var lastWhole = Math.ceil(timeLeft);
+          timerInt = setInterval(function () {
+            if (paused) return;
+            timeLeft -= 0.1; updateTimer();
+            var whole = Math.ceil(timeLeft);
+            if (whole !== lastWhole && whole <= 5 && whole > 0) sndCount(false);
+            lastWhole = whole;
+            if (timeLeft <= 0) endRound(false);
+          }, 100);
+        }
+      }
+    }, 800);
+  }
+  $("start-btn").addEventListener("click", function () {
+    if (selectedSubs && selectedSubs.size === 0) { $("ready-note").textContent = t("pickOneSub"); return; }
+    $("ready-note").textContent = "";
+    initTilt().then(function () { startRound(); });
+  });
+  function endRound(deckDone, early, gameDone) {
+    if (!playing && !deckDone) return;
+    playing = false; clearInterval(timerInt);
+    $("flash").hidden = true;
+    if (wakeLock) { wakeLock.release().catch(function () {}); wakeLock = null; }
+    sndEnd(); buzz([120, 60, 120]);
+    var okCount = results.filter(function (r) { return r.ok; }).length;
+    $("results-title").textContent = gameDone ? "🏆 " + t("gameOver")
+      : deckDone ? "🎉 " + t("deckDone") : early ? "🏁 " + t("roundOver") : "⏰ " + t("timesUp");
+    $("results-score").textContent = okCount;
+    var scoreLines = "";
+    if (gameMode === "rounds" && results.length) {
+      for (var p = 1; p <= setup.players; p++) {
+        var mine = results.filter(function (r) { return r.player === p; });
+        if (!mine.length) continue;
+        scoreLines += '<div class="pscore">' + t("player") + " " + p + ": ✓ " +
+          mine.filter(function (r) { return r.ok; }).length + " / " + mine.length + "</div>";
+      }
+    }
+    $("result-list").innerHTML = scoreLines + (results.map(function (r) {
+      return '<div class="' + (r.ok ? "ok" : "sk") + '">' + (r.ok ? "✓ " : "↷ ") +
+        (gameMode === "rounds" ? t("player") + " " + r.player + " · " : "") +
+        r.name.replace(/</g, "&lt;") + "</div>";
+    }).join("") || '<div>—</div>');
+    $("results-overlay").hidden = false;
+  }
+  function togglePause() {
+    if (!playing) return;
+    paused = !paused;
+    $("pause-overlay").hidden = !paused;
+  }
+  $("pause-btn").addEventListener("click", togglePause);
+  $("resume-btn").addEventListener("click", togglePause);
+  $("end-btn").addEventListener("click", function () { $("pause-overlay").hidden = true; paused = false; endRound(false, true); });
+  $("quit-btn").addEventListener("click", function () {
+    $("pause-overlay").hidden = true; $("pass-overlay").hidden = true;
+    playing = false; paused = false; clearInterval(timerInt);
+    show("screen-home"); renderCats();
+  });
+  $("again-btn").addEventListener("click", function () {
+    $("results-overlay").hidden = true; buildDeck(); deckReady = true; startRound();
+  });
+  $("change-btn").addEventListener("click", function () {
+    $("results-overlay").hidden = true; show("screen-home"); renderCats();
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && playing && !paused) togglePause();
+  });
+
+  applyLang();
+  show("screen-home");
+})();
+</script>
+</body>
+</html>

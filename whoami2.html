@@ -191,20 +191,6 @@
       </div>
       <div class="chips" id="sub-chips"></div>
     </div>
-    <div class="seg-label" data-i18n="gameMode">Game mode</div>
-    <div class="seg" id="mode-seg">
-      <button type="button" data-mode="rounds" class="on" data-i18n="modeRounds">Players &amp; Rounds</button>
-      <button type="button" data-mode="timed" data-i18n="modeTimed">Timed</button>
-    </div>
-    <div id="rounds-setup">
-      <div class="step-row"><span data-i18n="players">Players</span>
-        <span class="stepper"><button type="button" data-step="players|-1">−</button><b id="n-players">8</b><button type="button" data-step="players|1">+</button></span></div>
-      <div class="step-row"><span data-i18n="rounds">Rounds</span>
-        <span class="stepper"><button type="button" data-step="rounds|-1">−</button><b id="n-rounds">5</b><button type="button" data-step="rounds|1">+</button></span></div>
-      <div class="step-row"><span data-i18n="questionsPerRound">Questions per round</span>
-        <span class="stepper"><button type="button" data-step="questions|-1">−</button><b id="n-questions">1</b><button type="button" data-step="questions|1">+</button></span></div>
-      <p class="note" style="color:#5a7267;margin-top:8px" id="total-q"></p>
-    </div>
     <div class="tilt-demo">
       <div class="tilt-up">⬆ <span data-i18n="tiltUp">Tilt UP = Correct</span> ✓</div>
       <div class="tilt-down">⬇ <span data-i18n="tiltDown">Tilt DOWN = Skip</span> ↷</div>
@@ -219,13 +205,13 @@
       <button type="button" data-deg="32" class="on" data-i18n="normal">Normal</button>
       <button type="button" data-deg="40" data-i18n="strong">Strong</button>
     </div>
-    <div id="timer-setup" hidden><div class="seg-label" data-i18n="roundTime">Round time</div>
+    <div class="seg-label" data-i18n="roundTime">Round time</div>
     <div class="seg" id="timer-seg">
       <button type="button" data-sec="60" class="on">60s</button>
       <button type="button" data-sec="90">90s</button>
       <button type="button" data-sec="120">120s</button>
       <button type="button" data-sec="0">∞</button>
-    </div></div>
+    </div>
     <div class="checkrow"><span data-i18n="reverse">Tilt feels reversed?</span><button type="button" id="reverse-btn">OFF</button></div>
     <button class="big-btn btn-start" id="start-btn" type="button">▶ <span data-i18n="start">Start</span></button>
     <p class="note" style="color:#5a7267" id="ready-note"></p>
@@ -246,7 +232,6 @@
     <div id="score-line"><span class="ok">✓ <span id="score-ok">0</span></span> &nbsp; <span class="sk">↷ <span id="score-skip">0</span></span></div>
     <button id="pause-btn" type="button">⏸</button>
   </div>
-  <div id="turn-line"></div>
   <div id="timer-bar-wrap"><div id="timer-bar"></div></div>
   <div id="card">
     <div id="card-img-wrap"><div id="card-fallback" hidden></div><img id="card-img" alt=""></div>
@@ -264,16 +249,7 @@
 
 <div id="flash" hidden><div class="big" id="flash-icon">✓</div><div class="word" id="flash-word">CORRECT</div></div>
 
-<!-- PASS PHONE -->
-<div class="overlay" id="pass-overlay" hidden>
-  <div class="box">
-    <h2 id="pass-title">Player 1</h2>
-    <p data-i18n="passPhone">Pass the phone — hold it on your forehead!</p>
-    <button class="big-btn btn-start" id="pass-btn" type="button">▶ <span data-i18n="imReady">I'm ready</span></button>
-  </div>
-</div>
 
-<!-- PAUSE -->
 <div class="overlay" id="pause-overlay" hidden>
   <div class="box">
     <h2>⏸ <span data-i18n="paused">Paused</span></h2>
@@ -295,7 +271,7 @@
   </div>
 </div>
 
-<footer>🎅 <span data-i18n="footer">Who Am I? · Christmas Event 2026</span> · <a href="index.html">amhantone.me</a> · v1</footer>
+<footer>🎅 <span data-i18n="footer">Who Am I? · Christmas Event 2026</span> · <a href="index.html">amhantone.me</a> · v2</footer>
 
 <script src="whoami2-data.js?v=1"></script>
 <script>
@@ -639,13 +615,6 @@
   /* ---------- game state ---------- */
   var currentCat = null, roundSeconds = 60;
   var selectedSubs = null; // Set of subcategory names, null = all
-  var gameMode = "rounds"; // rounds (players x rounds x questions) | timed
-  var setup = { players: 8, rounds: 5, questions: 1 };
-  function totalQuestions() { return setup.players * setup.rounds * setup.questions; }
-  function turnOf(answered) {
-    var block = Math.floor(answered / setup.questions);
-    return { player: (block % setup.players) + 1, round: Math.floor(block / setup.players) + 1 };
-  }
   var deck = [], deckIdx = 0, current = null, deckReady = false;
   var playing = false, paused = false, lockInput = false;
   var timeLeft = 0, timerInt = null, results = [], wakeLock = null;
@@ -655,7 +624,7 @@
     $("ready-title").textContent = cat.icon + " " + (lang === "my" ? cat.mm : cat.en);
     $("ready-sub").textContent = "";
     $("ready-note").textContent = "";
-    selectedSubs = null; renderSubFilter(); syncSetup();
+    selectedSubs = null; renderSubFilter();
     buildDeck(); deckReady = true; preloadNext(); syncSensSeg();
     setTimeout(function () { if (!$("screen-ready").hidden && tiltSeen) calibrateTilt(); }, 700);
     updateReverseBtn();
@@ -701,29 +670,6 @@
     selectedSubs = new Set();
     renderSubFilter(); buildDeck(); deckReady = true;
   });
-  function syncSetup() {
-    $("n-players").textContent = setup.players;
-    $("n-rounds").textContent = setup.rounds;
-    $("n-questions").textContent = setup.questions;
-    $("total-q").textContent = setup.players + " × " + setup.rounds + " × " + setup.questions +
-      " = " + totalQuestions() + " " + t("totalQuestions");
-    $("rounds-setup").hidden = gameMode !== "rounds";
-    $("timer-setup").hidden = gameMode !== "timed";
-    $("mode-seg").querySelectorAll("button").forEach(function (x) {
-      x.classList.toggle("on", x.getAttribute("data-mode") === gameMode);
-    });
-  }
-  $("mode-seg").addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    gameMode = b.getAttribute("data-mode"); syncSetup(); buildDeck(); deckReady = true; preloadNext();
-  });
-  $("rounds-setup").addEventListener("click", function (e) {
-    var b = e.target.closest("button[data-step]"); if (!b) return;
-    var parts = b.getAttribute("data-step").split("|"), key = parts[0], d = parseInt(parts[1], 10);
-    var max = key === "questions" ? 10 : 20;
-    setup[key] = Math.max(1, Math.min(max, setup[key] + d));
-    syncSetup(); buildDeck(); deckReady = true; preloadNext();
-  });
   $("timer-seg").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     roundSeconds = parseInt(b.getAttribute("data-sec"), 10);
@@ -764,11 +710,6 @@
       $("ready-note").textContent = t("freshDeck");
     }
     deck = shuffle(fresh.slice()); deckIdx = 0;
-    if (gameMode === "rounds" && pool.length) {
-      var need = totalQuestions();
-      while (deck.length < need) deck = deck.concat(shuffle(pool.slice()));
-      deck = deck.slice(0, need);
-    }
   }
   function preloadNext() {
     for (var i = deckIdx; i < Math.min(deckIdx + 12, deck.length); i++) {
@@ -806,16 +747,6 @@
     }
     preloadNext();
   }
-  function updateTurnLine() {
-    var el = $("turn-line");
-    if (gameMode !== "rounds" || !playing) { el.textContent = ""; return; }
-    var turn = turnOf(Math.min(results.length, totalQuestions() - 1));
-    el.textContent = t("round") + " " + turn.round + "/" + setup.rounds +
-      " · " + t("player") + " " + turn.player + "/" + setup.players +
-      " · " + (results.length + 1) + "/" + totalQuestions();
-    $("timer").textContent = turn.round + "·" + turn.player;
-    $("timer-bar").style.width = (results.length / totalQuestions() * 100) + "%";
-  }
   function updateScore() {
     $("score-ok").textContent = results.filter(function (r) { return r.ok; }).length;
     $("score-skip").textContent = results.filter(function (r) { return !r.ok; }).length;
@@ -830,8 +761,7 @@
   function answer(ok) {
     if (!playing || paused || lockInput || !current) return;
     lockInput = true;
-    var turn = turnOf(results.length);
-    results.push({ name: displayName(current), ok: ok, player: turn.player, round: turn.round });
+    results.push({ name: displayName(current), ok: ok });
     updateScore();
     if (ok) { sndCorrect(); buzz(60); } else { sndSkip(); buzz([40, 40, 40]); }
     var f = $("flash");
@@ -840,26 +770,10 @@
     $("flash-word").textContent = ok ? t("correct") : t("skip");
     setTimeout(function () {
       f.hidden = true; lockInput = false; tilt.armed = false; tilt.neutralSince = 0;
-      if (!playing || paused) return;
-      if (gameMode === "rounds") {
-        if (results.length >= totalQuestions()) { endRound(false, false, true); return; }
-        var prev = turnOf(results.length - 1), next = turnOf(results.length);
-        if (next.player !== prev.player || next.round !== prev.round) {
-          lockInput = true;
-          $("pass-title").textContent = t("player") + " " + next.player +
-            " · " + t("round") + " " + next.round;
-          $("pass-overlay").hidden = false;
-          return;
-        }
-      }
-      showCard(); updateTurnLine();
+      if (playing && !paused) showCard();
     }, 650);
   }
-  $("pass-btn").addEventListener("click", function () {
-    $("pass-overlay").hidden = true; lockInput = false;
-    tilt.armed = false; tilt.neutralSince = 0;
-    if (playing && !paused) { showCard(); updateTurnLine(); }
-  });
+
   $("btn-correct").addEventListener("click", function () { answer(true); });
   $("btn-skip").addEventListener("click", function () { answer(false); });
   document.addEventListener("keydown", function (e) {
@@ -892,14 +806,14 @@
       else {
         clearInterval(iv); sndCount(true); buzz(80);
         playing = true; paused = false; lockInput = false; calibrateTilt();
-        timeLeft = roundSeconds; if (gameMode === "timed") updateTimer();
-        show("screen-play"); showCard(); updateTurnLine(); requestWake();
+        timeLeft = roundSeconds; updateTimer();
+        show("screen-play"); showCard(); requestWake();
         $("tilt-hint").textContent = "";
         setTimeout(function () {
           if (playing && Date.now() - tilt.lastEvent > 3000) $("tilt-hint").textContent = t("tiltHint");
         }, 3500);
         clearInterval(timerInt);
-        if (gameMode === "timed" && roundSeconds > 0) {
+        if (roundSeconds > 0) {
           var lastWhole = Math.ceil(timeLeft);
           timerInt = setInterval(function () {
             if (paused) return;
@@ -918,30 +832,19 @@
     $("ready-note").textContent = "";
     initTilt().then(function () { startRound(); });
   });
-  function endRound(deckDone, early, gameDone) {
+  function endRound(deckDone, early) {
     if (!playing && !deckDone) return;
     playing = false; clearInterval(timerInt);
     $("flash").hidden = true;
     if (wakeLock) { wakeLock.release().catch(function () {}); wakeLock = null; }
     sndEnd(); buzz([120, 60, 120]);
     var okCount = results.filter(function (r) { return r.ok; }).length;
-    $("results-title").textContent = gameDone ? "🏆 " + t("gameOver")
-      : deckDone ? "🎉 " + t("deckDone") : early ? "🏁 " + t("roundOver") : "⏰ " + t("timesUp");
+    $("results-title").textContent = deckDone ? "🎉 " + t("deckDone") : early ? "🏁 " + t("roundOver") : "⏰ " + t("timesUp");
     $("results-score").textContent = okCount;
-    var scoreLines = "";
-    if (gameMode === "rounds" && results.length) {
-      for (var p = 1; p <= setup.players; p++) {
-        var mine = results.filter(function (r) { return r.player === p; });
-        if (!mine.length) continue;
-        scoreLines += '<div class="pscore">' + t("player") + " " + p + ": ✓ " +
-          mine.filter(function (r) { return r.ok; }).length + " / " + mine.length + "</div>";
-      }
-    }
-    $("result-list").innerHTML = scoreLines + (results.map(function (r) {
+    $("result-list").innerHTML = results.map(function (r) {
       return '<div class="' + (r.ok ? "ok" : "sk") + '">' + (r.ok ? "✓ " : "↷ ") +
-        (gameMode === "rounds" ? t("player") + " " + r.player + " · " : "") +
         r.name.replace(/</g, "&lt;") + "</div>";
-    }).join("") || '<div>—</div>');
+    }).join("") || '<div>—</div>';
     $("results-overlay").hidden = false;
   }
   function togglePause() {
@@ -953,7 +856,7 @@
   $("resume-btn").addEventListener("click", togglePause);
   $("end-btn").addEventListener("click", function () { $("pause-overlay").hidden = true; paused = false; endRound(false, true); });
   $("quit-btn").addEventListener("click", function () {
-    $("pause-overlay").hidden = true; $("pass-overlay").hidden = true;
+    $("pause-overlay").hidden = true;
     playing = false; paused = false; clearInterval(timerInt);
     show("screen-home"); renderCats();
   });

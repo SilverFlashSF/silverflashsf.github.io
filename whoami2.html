@@ -271,7 +271,7 @@
   </div>
 </div>
 
-<footer>🎅 <span data-i18n="footer">Who Am I? · Christmas Event 2026</span> · <a href="index.html">amhantone.me</a> · v3</footer>
+<footer>🎅 <span data-i18n="footer">Who Am I? · Christmas Event 2026</span> · <a href="index.html">amhantone.me</a> · v4</footer>
 
 <script src="whoami2-data.js?v=1"></script>
 <script>
@@ -435,7 +435,7 @@
       b.type = "button"; b.className = "cat";
       b.innerHTML = '<div class="icon">' + c.icon + '</div>' +
         '<div class="name">' + (lang === "my" ? c.mm : c.en) + '</div>' +
-        '<div class="meta"><span></span></div>';
+        '<div class="meta"><span>' + pool.length + " " + t("cards") + " · " + left + " " + t("left") + '</span></div>';
       var meta = b.querySelector(".meta");
       var r = document.createElement("span");
       r.className = "reset"; r.textContent = t("reset"); r.setAttribute("role", "button");

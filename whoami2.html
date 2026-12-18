@@ -170,7 +170,7 @@
     <b class="down">⬇ <span data-i18n="down">DOWN = skip</span></b>
   </p>
   <div class="cats" id="cats"></div>
-  <p class="note" data-i18n="note">Cards don't repeat until you reset a category (↺). Burmese food list is still growing — more coming soon!</p>
+  <p class="note" data-i18n="note">Cards don't repeat until you reset a category (↺).</p>
 </section>
 
 <!-- READY -->
@@ -271,9 +271,9 @@
   </div>
 </div>
 
-<footer>🎅 <span data-i18n="footer">Who Am I? · Christmas Event 2026</span> · <a href="index.html">amhantone.me</a> · v5</footer>
+<footer>🎅 <span data-i18n="footer">Who Am I? · Christmas Event 2026</span> · <a href="index.html">amhantone.me</a> · v6</footer>
 
-<script src="whoami2-data.js?v=1"></script>
+<script src="whoami2-data.js?v=6"></script>
 <script>
 (function () {
   "use strict";
@@ -283,7 +283,7 @@
     { id: "anime-characters",     icon: "🌸", en: "Anime Characters",     mm: "အန်နီမေး ဇာတ်ကောင်များ" },
     { id: "anime-titles",         icon: "📺", en: "Anime Titles",         mm: "အန်နီမေး ခေါင်းစဉ်များ" },
     { id: "cartoon-titles",       icon: "🎬", en: "Cartoon Titles",       mm: "ကာတွန်း ခေါင်းစဉ်များ" },
-    { id: "burmese-words",        icon: "🍡", en: "Burmese Words · Food", mm: "မြန်မာ စကားလုံးများ · အစားအစာ" },
+    { id: "burmese-words",        icon: "🍡", en: "Burmese Food",         mm: "မြန်မာအစားအစာ" },
     { id: "numbers",              icon: "🔢", en: "Numbers 1–150",        mm: "ဂဏန်းများ ၁–၁၅၀" },
     { id: "events",               icon: "🎉", en: "Events",               mm: "ဖြစ်ရပ်များ" },
     { id: "hour-time",            icon: "🕐", en: "Hour / Time",          mm: "နာရီ / အချိန်" },
@@ -300,12 +300,13 @@
     "Superheroes":"စူပါဟီးရိုးများ", "Classic Characters":"ဂန္ထဝင် ဇာတ်ကောင်များ",
     "Movie Characters":"ရုပ်ရှင် ဇာတ်ကောင်များ", "Video Game Characters":"ဂိမ်း ဇာတ်ကောင်များ",
     "Religious and Other Figures":"ဘာသာရေးနှင့် အခြား ပုဂ္ဂိုလ်များ",
-    "Burmese Food":"မြန်မာ အစားအစာ"
+    "Salads":"အသုပ်", "Soups & Noodles":"အရည်နှင့် ခေါက်ဆွဲ", "Fried Foods":"အကြော်",
+    "Rice & Sticky Rice":"ထမင်းနှင့် ကောက်ညှင်း", "Traditional Snacks":"မြန်မာမုန့်", "Desserts":"အချိုပွဲ"
   };
   function subLabel(sub) { return lang === "my" ? (SUB_MM[sub] || sub) : sub; }
   var I18N = {
     en: { subtitle:"Christmas Event 2026 · December 20", howline:"Hold the phone on your forehead. Friends give clues. Tilt the phone",
-      up:"UP = correct", down:"DOWN = skip", note:"Cards don't repeat until you reset a category (↺). Burmese food list is still growing — more coming soon!",
+      up:"UP = correct", down:"DOWN = skip", note:"Cards don't repeat until you reset a category (↺).",
       categories:"Categories", step1:"Hold the phone on your forehead, screen facing your friends.",
       step2:"Friends give clues — but don't say the name!", tiltUp:"Tilt UP = Correct", tiltDown:"Tilt DOWN = Skip",
       roundTime:"Round time", reverse:"Tilt feels reversed?", start:"Start",
@@ -329,7 +330,7 @@
       gameOver:"Game over!", pickOneSub:"Pick at least one subcategory to start.",
       sensorDenied:"Motion access denied — in Safari tap AA → Website Settings → Motion & Orientation Access → Allow, then reload", footer:"Who Am I? 2 · Christmas Event 2026" },
     my: { subtitle:"၂၀၂၆ ခရစ္စမတ် ပွဲတော် · ဒီဇင်ဘာ ၂၀", howline:"ဖုန်းကို နဖူးမှာ ကပ်ထားပါ။ သူငယ်ချင်းတွေက အရိပ်အမြွက် ပေးပါ။ ဖုန်းကို",
-      up:"အပေါ်စောင်း = မှန်", down:"အောက်စောင်း = ကျော်", note:"↺ ပြန်မစမချင်း ကတ်တွေ မထပ်ပါဘူး။ မြန်မာအစားအစာ စာရင်းက တိုးလာဦးမှာပါ!",
+      up:"အပေါ်စောင်း = မှန်", down:"အောက်စောင်း = ကျော်", note:"↺ ပြန်မစမချင်း ကတ်တွေ မထပ်ပါဘူး။",
       categories:"အမျိုးအစားများ", step1:"ဖုန်းကို နဖူးမှာ ကပ်ထားပါ၊ မျက်နှာပြင်က သူငယ်ချင်းတွေဘက်ကို လှည့်ထားပါ။",
       step2:"သူငယ်ချင်းတွေက အရိပ်အမြွက် ပေးပါ — နာမည်ကို မပြောပါနဲ့!", tiltUp:"အပေါ်စောင်း = မှန်", tiltDown:"အောက်စောင်း = ကျော်",
       roundTime:"ကစားချိန်", reverse:"စောင်းတာ ပြောင်းပြန်ဖြစ်နေလား?", start:"စတင်ပါ",

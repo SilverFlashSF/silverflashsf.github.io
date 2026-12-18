@@ -1,6 +1,6 @@
-// Who Am I? 2 — Christmas Event 2026 database (original spec Dec 13 + final update Dec 15, 2026).
+// Who Am I? 2 — Christmas Event 2026 database (original spec Dec 13 + final update Dec 15 + Burmese Food update Dec 19, 2026).
 // 10 genres; Numbers 1-150 and Hour/Time (96 combos) are generated in whoami2.html, not stored here.
-// Burmese Words still provisional (2) pending Sitt's food list. Edit this list only to add/remove entries.
+// Burmese Food: 61 entries. Edit this list only to add/remove entries.
 window.WHOAMI_ENTRIES = [
  {
   "id": "famous-harry-potter",
@@ -1427,22 +1427,553 @@ window.WHOAMI_ENTRIES = [
   "status": "confirmed"
  },
  {
-  "id": "burmese-words-food-178",
-  "name": "မုန့်စိမ်းပေါင်း",
+  "id": "burmese-food-1",
+  "name": "နန်းကြီးသုပ်",
+  "nameMm": "နန်းကြီးသုပ်",
   "category": "burmese-words",
-  "subcategory": "Burmese Food",
-  "image": "https://i.ytimg.com/vi/BSSgVnVbwcg/hqdefault.jpg",
-  "status": "provisional",
-  "nameEn": "Mont Sein Paung"
+  "subcategory": "Salads",
+  "image": "https://www.gamintraveler.com/wp-content/uploads/2023/05/nan-gyi-thoke-breakfast-in-Myanmar-Burmese-breakfast.png",
+  "status": "confirmed"
  },
  {
-  "id": "burmese-words-food-179",
-  "name": "မုန့်ကြိုးလိမ်",
+  "id": "burmese-food-2",
+  "name": "နန်းပြားသုပ်",
+  "nameMm": "နန်းပြားသုပ်",
   "category": "burmese-words",
-  "subcategory": "Burmese Food",
-  "image": "https://i.ytimg.com/vi/AN9AGgufj5M/hqdefault.jpg",
-  "status": "provisional",
-  "nameEn": "Mont Kyo Lain"
+  "subcategory": "Salads",
+  "image": "https://pbs.twimg.com/media/Ei1kYcrUMAAbDQk.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-3",
+  "name": "ကြာဆံသုပ်",
+  "nameMm": "ကြာဆံသုပ်",
+  "category": "burmese-words",
+  "subcategory": "Salads",
+  "image": "https://i.pinimg.com/originals/ac/23/a7/ac23a7a6c8f2cfdf5aa5c1e8020ee377.png",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-4",
+  "name": "ထမင်းသုပ်",
+  "nameMm": "ထမင်းသုပ်",
+  "category": "burmese-words",
+  "subcategory": "Salads",
+  "image": "https://www.marukome.co.jp/community/topicimg/20220610/2.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-5",
+  "name": "တို့ဟူးသုပ်",
+  "nameMm": "တို့ဟူးသုပ်",
+  "category": "burmese-words",
+  "subcategory": "Salads",
+  "image": "https://www.tang-freres.fr/wp-content/uploads/2024/06/Tohu-Toke-8-scaled.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-6",
+  "name": "ရှမ်းခေါက်ဆွဲ",
+  "nameMm": "ရှမ်းခေါက်ဆွဲ",
+  "category": "burmese-words",
+  "subcategory": "Salads",
+  "image": "https://travelingwiz.com/wp-content/uploads/2026/12/shan-khauk-swe-shan-rice-noodles-dish.webp",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-7",
+  "name": "မြီးရှည်",
+  "nameMm": "မြီးရှည်",
+  "category": "burmese-words",
+  "subcategory": "Salads",
+  "image": "https://pbs.twimg.com/media/FgYNrr2acAMUcON.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-8",
+  "name": "မုန့်ဟင်းခါး",
+  "nameMm": "မုန့်ဟင်းခါး",
+  "category": "burmese-words",
+  "subcategory": "Soups & Noodles",
+  "image": "https://evisa-myanmar.com/images/mohinga.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-9",
+  "name": "အုန်းနို့ခေါက်ဆွဲ",
+  "nameMm": "အုန်းနို့ခေါက်ဆွဲ",
+  "category": "burmese-words",
+  "subcategory": "Soups & Noodles",
+  "image": "https://tarasmulticulturaltable.com/wp-content/uploads/2015/03/Ohn-No-Khao-Swe-Burmese-Chicken-Coconut-Noodle-Soup-1-of-4-683x1024.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-10",
+  "name": "တို့ဟူးနွေး",
+  "nameMm": "တို့ဟူးနွေး",
+  "category": "burmese-words",
+  "subcategory": "Soups & Noodles",
+  "image": "https://images.kptncook.com/68b80a2d3100005000743b76.png",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-11",
+  "name": "မန္တလေးမုန့်တီ",
+  "nameMm": "မန္တလေးမုန့်တီ",
+  "category": "burmese-words",
+  "subcategory": "Soups & Noodles",
+  "image": "https://www.shwelatyar.com/assets/mont-ti-thoke-DcALLlaj.webp",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-12",
+  "name": "ရခိုင်မုန့်တီ",
+  "nameMm": "ရခိုင်မုန့်တီ",
+  "category": "burmese-words",
+  "subcategory": "Soups & Noodles",
+  "image": "https://tkpe6wrwxmgsladx.public.blob.vercel-storage.com/recipes/rakhine-mont-di-1788942008027.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-13",
+  "name": "ကြာဆံချက်",
+  "nameMm": "ကြာဆံချက်",
+  "category": "burmese-words",
+  "subcategory": "Soups & Noodles",
+  "image": "https://images.hive.blog/768x0/https://images.ecency.com/DQmNdjMCQLSe2a7HVpLpUD7KYD6u8q9qdfGyo3L5fd4jsKG/photo1661734182_2_.jpeg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-14",
+  "name": "ဆန်ပြုတ်",
+  "nameMm": "ဆန်ပြုတ်",
+  "category": "burmese-words",
+  "subcategory": "Soups & Noodles",
+  "image": "https://www.burmesevegan.com/wp-content/uploads/2021/08/Downloader.la-6124070e3fa95.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-15",
+  "name": "အီကြာကွေး",
+  "nameMm": "အီကြာကွေး",
+  "category": "burmese-words",
+  "subcategory": "Fried Foods",
+  "image": "https://intl-image.yzcdn.cn/images/2026/08/21/7755d7c58d8766a8e5210c132e14e7e6.png",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-16",
+  "name": "စမူဆာ",
+  "nameMm": "စမူဆာ",
+  "category": "burmese-words",
+  "subcategory": "Fried Foods",
+  "image": "https://images.squarespace-cdn.com/content/v1/5fb70c41b56de96351428e57/f4c37116-24e9-4424-be1f-34c4c90e5252/Samosas.jpeg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-17",
+  "name": "မုန့်ဆီကြော်",
+  "nameMm": "မုန့်ဆီကြော်",
+  "category": "burmese-words",
+  "subcategory": "Fried Foods",
+  "image": "https://cdn.prod.website-files.com/62de641ce3132f751e31416e/62de641ce3132f743f314e81_siVv_6jMpqZvTL7Kw5MXRzsoMaXTs5wRe8NCAUa2_aUySAOzZ5OwgU0l1ivYQVMOzK676VKqh6hw9KZGrFAgdj8mw9rF7r5MsaAXrlO8ZY4jhNO0HmT11IaVCSfKfNJlzaeVJwJ1_P_qRzsGSw.jpeg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-18",
+  "name": "မုန့်လက်ကောက်",
+  "nameMm": "မုန့်လက်ကောက်",
+  "category": "burmese-words",
+  "subcategory": "Fried Foods",
+  "image": "https://letzwecook.com/images/mont-lat-kout.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-19",
+  "name": "ငှက်ပျောကြော်",
+  "nameMm": "ငှက်ပျောကြော်",
+  "category": "burmese-words",
+  "subcategory": "Fried Foods",
+  "image": "https://foodpanda.dhmedia.io/image/global-menu-service/FP_MM/vendor/dhd9/product/3669989/2fcbf760-b1ef-486b-8d2d-4190ac6b0ac2.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-20",
+  "name": "ဘူးသီးကြော်",
+  "nameMm": "ဘူးသီးကြော်",
+  "category": "burmese-words",
+  "subcategory": "Fried Foods",
+  "image": "https://s3-ap-southeast-1.amazonaws.com/v3-live.image.oddle.me/product/GOURDFRITTER1aeead.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-21",
+  "name": "ပဲကြော်",
+  "nameMm": "ပဲကြော်",
+  "category": "burmese-words",
+  "subcategory": "Fried Foods",
+  "image": "https://rezeptemirla.de/wp-content/uploads/2025/12/Burmese_Yellow_Split_Pea_Fritters_dwo4td.webp",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-22",
+  "name": "တို့ဟူးကြော်",
+  "nameMm": "တို့ဟူးကြော်",
+  "category": "burmese-words",
+  "subcategory": "Fried Foods",
+  "image": "https://www.wo-der-pfeffer-waechst.de/wp-content/uploads/elementor/thumbs/myanmar-gefuellter-tofu-rezept-vegan-vegetarisch-zutaten-kueche-burma-birma-essstaebchen-foto-heiko-meyer-phbbw8evzlm260wdlpwmbcl9fdiff6ysb5ygtxclys.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-23",
+  "name": "ထမင်းကြော်",
+  "nameMm": "ထမင်းကြော်",
+  "category": "burmese-words",
+  "subcategory": "Fried Foods",
+  "image": "https://tkpe6wrwxmgsladx.public.blob.vercel-storage.com/recipes/myanmar-fried-rice-with-vegetables-and-egg.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-24",
+  "name": "ခေါက်ဆွဲကြော်",
+  "nameMm": "ခေါက်ဆွဲကြော်",
+  "category": "burmese-words",
+  "subcategory": "Fried Foods",
+  "image": "https://www.doublesens.fr/media/original_images/birmanie-myamar-cuisine-nouilles-birmanes.jpg.370x480_q85_crop_format-jpg.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-25",
+  "name": "ပဲပြုတ်ထမင်းဆီဆမ်း",
+  "nameMm": "ပဲပြုတ်ထမင်းဆီဆမ်း",
+  "category": "burmese-words",
+  "subcategory": "Rice & Sticky Rice",
+  "image": "https://v3b.fal.media/files/b/0a940120/XMC5yV3sxOCaejIQ6XSyo_xq6YXZhy.png",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-26",
+  "name": "ကောက်ညှင်းပေါင်း",
+  "nameMm": "ကောက်ညှင်းပေါင်း",
+  "category": "burmese-words",
+  "subcategory": "Rice & Sticky Rice",
+  "image": "https://i.pinimg.com/736x/8d/03/05/8d03059ccb26f47372092fccec94d3bb.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-27",
+  "name": "ဆီထမင်း",
+  "nameMm": "ဆီထမင်း",
+  "category": "burmese-words",
+  "subcategory": "Rice & Sticky Rice",
+  "image": "https://ftinrzwhchqgwghxygsd.supabase.co/storage/v1/object/public/dish-images/f4c6e35d-3d9c-4906-af72-e5067887aead.webp",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-28",
+  "name": "ရှမ်းထမင်းချဉ်",
+  "nameMm": "ရှမ်းထမင်းချဉ်",
+  "category": "burmese-words",
+  "subcategory": "Rice & Sticky Rice",
+  "image": "https://clubrangoon.com.hk/wp-content/uploads/2025/04/shan-tomato-rice-htamin-jin-recipe-1745540330.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-29",
+  "name": "ပဲထမင်း",
+  "nameMm": "ပဲထမင်း",
+  "category": "burmese-words",
+  "subcategory": "Rice & Sticky Rice",
+  "image": "https://popeyemagazine.jp/wp-content/uploads/2024/12/re-2346.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-30",
+  "name": "ကောက်ညှင်းငချိတ်",
+  "nameMm": "ကောက်ညှင်းငချိတ်",
+  "category": "burmese-words",
+  "subcategory": "Rice & Sticky Rice",
+  "image": "https://sitemap.nanghtatmyanmar.com/wp-content/uploads/2025/08/brown-rice-2-600x600.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-31",
+  "name": "ကောက်ညှင်းကျည်တောက်",
+  "nameMm": "ကောက်ညှင်းကျည်တောက်",
+  "category": "burmese-words",
+  "subcategory": "Rice & Sticky Rice",
+  "image": "https://www.myanmardigitalnewspaper.com/sites/default/files/post-gallery/20211126_071319.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-32",
+  "name": "မုန့်ပျားသလက်",
+  "nameMm": "မုန့်ပျားသလက်",
+  "category": "burmese-words",
+  "subcategory": "Traditional Snacks",
+  "image": "https://i.ytimg.com/vi/ovkMvv43aBs/maxresdefault.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-33",
+  "name": "မုန့်စိမ်းပေါင်း",
+  "nameMm": "မုန့်စိမ်းပေါင်း",
+  "category": "burmese-words",
+  "subcategory": "Traditional Snacks",
+  "image": "https://kids.kiddle.co/images/thumb/9/96/Mont_Sein_Poung.jpg/800px-Mont_Sein_Poung.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-34",
+  "name": "မုန့်ကြိုးလိမ်",
+  "nameMm": "မုန့်ကြိုးလိမ်",
+  "category": "burmese-words",
+  "subcategory": "Traditional Snacks",
+  "image": "https://p16-oec-sg.ibyteimg.com/tos-alisg-i-aphluv4xwc-sg/2bfd32d7b18544e0b63bfca89f4e8ab6~tplv-aphluv4xwc-crop-webp:3072:3072.webp?dr=15592&t=555f072d&ps=933b5bde&shp=8dbd94bf&shcp=e1be8f53&idc=my&from=2378011839",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-35",
+  "name": "မုန့်ကျွဲသည်း",
+  "nameMm": "မုန့်ကျွဲသည်း",
+  "category": "burmese-words",
+  "subcategory": "Traditional Snacks",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Mont_Kywe_Thae.jpg/1280px-Mont_Kywe_Thae.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-36",
+  "name": "မုန့်ဦးနှောက်",
+  "nameMm": "မုန့်ဦးနှောက်",
+  "category": "burmese-words",
+  "subcategory": "Traditional Snacks",
+  "image": "https://www.yourbright.co.jp/_emdash/api/media/file/blog-gate/myanmar-sweets-mont-glutinous-rice-coconut-C4AD12E9520142529546AD5A8A-6C22C2B4E3304A83A385EF2F9F.png",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-37",
+  "name": "မုန့်လင်မယား",
+  "nameMm": "မုန့်လင်မယား",
+  "category": "burmese-words",
+  "subcategory": "Traditional Snacks",
+  "image": "https://www.dnrkb.com/dish-images/98.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-38",
+  "name": "မုန့်ဖက်ထုပ်",
+  "nameMm": "မုန့်ဖက်ထုပ်",
+  "category": "burmese-words",
+  "subcategory": "Traditional Snacks",
+  "image": "https://cdn.neartail.com/1FAIpQLSfyaWlA-1-gU3HFni_n0VuiR_8OSiviQWO0b7dLrUl83ftyMw/867093026/prdimage/52_MontPhatHtoke.JPG",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-39",
+  "name": "မုန့်ပေါင်း",
+  "nameMm": "မုန့်ပေါင်း",
+  "category": "burmese-words",
+  "subcategory": "Traditional Snacks",
+  "image": "https://i.pinimg.com/736x/1d/32/ea/1d32ea25496d0ed14f7a4a9bf81d4b65.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-40",
+  "name": "မုန့်လေပွေ",
+  "nameMm": "မုန့်လေပွေ",
+  "category": "burmese-words",
+  "subcategory": "Traditional Snacks",
+  "image": "https://burmesefoodlovers.cloudaccess.host/wp-content/uploads/2020/06/102374230_738124376998978_5923157461201521204_n.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-41",
+  "name": "ထန်းသီးမုန့်",
+  "nameMm": "ထန်းသီးမုန့်",
+  "category": "burmese-words",
+  "subcategory": "Traditional Snacks",
+  "image": "https://kang2479.com/assets/storefront/phuket/r/phk-m0530-d.webp",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-42",
+  "name": "ပလာတာ (ထပ်တရာ)",
+  "nameMm": "ပလာတာ (ထပ်တရာ)",
+  "category": "burmese-words",
+  "subcategory": "Traditional Snacks",
+  "image": "https://cdn.res-discover.com/irrawaddy-taste-of-burma/33871-albums-6.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-43",
+  "name": "ပေါက်စီ",
+  "nameMm": "ပေါက်စီ",
+  "category": "burmese-words",
+  "subcategory": "Traditional Snacks",
+  "image": "https://www.paczkiwpodrozy.pl/wp-content/uploads/2013/08/yangon-9-1024x683.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-44",
+  "name": "ဘိန်းမုန့်",
+  "nameMm": "ဘိန်းမုန့်",
+  "category": "burmese-words",
+  "subcategory": "Traditional Snacks",
+  "image": "https://www.gamintraveler.com/wp-content/uploads/2023/05/Bein-Mont-Burmese-Breakfast.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-45",
+  "name": "ပဲနံပြား",
+  "nameMm": "ပဲနံပြား",
+  "category": "burmese-words",
+  "subcategory": "Traditional Snacks",
+  "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEikaUrFEpEG5PosgwuqOHvmtgOwzxx6etcRWrufb4VuPdkCxYhAIPdA__s31QJVF6DcITNjl1007jaQTo7HZPFmzLWICAE5nwCnyfg-VkYnpqzS_5ppBsmIngYRlY3ouiuGXBUqY5zt0ysr/s640/00-27.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-46",
+  "name": "မုန့်လိပ်ပြာ",
+  "nameMm": "မုန့်လိပ်ပြာ",
+  "category": "burmese-words",
+  "subcategory": "Traditional Snacks",
+  "image": "https://sitemap.nanghtatmyanmar.com/wp-content/uploads/2025/08/0-02-06-e6f318c54b784ec3c660fe59f493bc75c0b04ca8340df0b4e02401fae1e22eed_ca28f2a9104265d-600x523.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-47",
+  "name": "မုန့်ပစ်သလက်",
+  "nameMm": "မုန့်ပစ်သလက်",
+  "category": "burmese-words",
+  "subcategory": "Traditional Snacks",
+  "image": "https://evisa-myanmar.com/images/rice-pancakes.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-48",
+  "name": "ဝက်သားတုတ်ထိုး",
+  "nameMm": "ဝက်သားတုတ်ထိုး",
+  "category": "burmese-words",
+  "subcategory": "Traditional Snacks",
+  "image": "https://images.slurrp.com/prod/recipe_images/transcribe/lunch/Burmese-Pork-on-Stick.webp",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-49",
+  "name": "နံပြားထောပတ်သုတ်",
+  "nameMm": "နံပြားထောပတ်သုတ်",
+  "category": "burmese-words",
+  "subcategory": "Traditional Snacks",
+  "image": "https://image-cdn.whisk.com/image/upload/v1671126030/v3/user-recipes/fdc4bec83daf0cc4f5e494565c3e03b9.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-50",
+  "name": "မုန့်လုံးရေပေါ်",
+  "nameMm": "မုန့်လုံးရေပေါ်",
+  "category": "burmese-words",
+  "subcategory": "Desserts",
+  "image": "https://www.matguiden.no/myanmar-mont-lone.webp",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-51",
+  "name": "မုန့်လက်ဆောင်း",
+  "nameMm": "မုန့်လက်ဆောင်း",
+  "category": "burmese-words",
+  "subcategory": "Desserts",
+  "image": "https://minlanseafood.com/wp-content/uploads/2022/05/Mont-Lat-Saung-502x334.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-52",
+  "name": "ရွှေရင်အေး",
+  "nameMm": "ရွှေရင်အေး",
+  "category": "burmese-words",
+  "subcategory": "Desserts",
+  "image": "https://burmesecookbook.com/images/recipes/shwe-yin-aye.webp",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-53",
+  "name": "သာကူ",
+  "nameMm": "သာကူ",
+  "category": "burmese-words",
+  "subcategory": "Desserts",
+  "image": "https://www.mingalabarrestaurant.com/images/home/slider-3.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-54",
+  "name": "ငှက်ပျောပေါင်း",
+  "nameMm": "ငှက်ပျောပေါင်း",
+  "category": "burmese-words",
+  "subcategory": "Desserts",
+  "image": "https://api2.krua.co/wp-content/uploads/2020/09/RK0135_ImageBannerMobile_960x633_New-scaled.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-55",
+  "name": "ရွှေကြည်",
+  "nameMm": "ရွှေကြည်",
+  "category": "burmese-words",
+  "subcategory": "Desserts",
+  "image": "https://www.wandercooks.com/wp-content/uploads/2016/10/burmese-semolina-cake-recipe-4.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-56",
+  "name": "ဆနွင်းမကင်း",
+  "nameMm": "ဆနွင်းမကင်း",
+  "category": "burmese-words",
+  "subcategory": "Desserts",
+  "image": "https://dimg04.tripcdn.com/images/0M71512000ok3w5l9FDB9.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-57",
+  "name": "ဟာလဝါ",
+  "nameMm": "ဟာလဝါ",
+  "category": "burmese-words",
+  "subcategory": "Desserts",
+  "image": "https://clubrangoon.com.hk/wp-content/uploads/2025/04/burmese-nougat-halwa-variation-recipe-1745580534.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-58",
+  "name": "ဖာလူဒါ",
+  "nameMm": "ဖာလူဒါ",
+  "category": "burmese-words",
+  "subcategory": "Desserts",
+  "image": "https://thespace.ink/wp-content/uploads/2025/02/Falooda-image.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-59",
+  "name": "ကျောက်ကျော",
+  "nameMm": "ကျောက်ကျော",
+  "category": "burmese-words",
+  "subcategory": "Desserts",
+  "image": "https://fullertonmart.com/cdn/shop/products/image_7a3e2290-9d0a-4666-9ac6-e274e0e795aa_940x.jpg?v=1672889047",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-60",
+  "name": "ထန်းလျက်",
+  "nameMm": "ထန်းလျက်",
+  "category": "burmese-words",
+  "subcategory": "Desserts",
+  "image": "https://irrawaddy.com/wp-content/uploads/2022/12/jaggery-2.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-61",
+  "name": "နှမ်းပျစ်",
+  "nameMm": "နှမ်းပျစ်",
+  "category": "burmese-words",
+  "subcategory": "Desserts",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/21._Enting-enting_wij%C3%A8n_3.jpg/960px-21._Enting-enting_wij%C3%A8n_3.jpg",
+  "status": "confirmed"
  },
  {
   "id": "famous-humans-ed-sheeran",

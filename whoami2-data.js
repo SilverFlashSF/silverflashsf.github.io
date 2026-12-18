@@ -1,6 +1,6 @@
 // Who Am I? 2 — Christmas Event 2026 database (original spec Dec 13 + final update Dec 15 + Burmese Food update Dec 19, 2026).
 // 10 genres; Numbers 1-150 and Hour/Time (96 combos) are generated in whoami2.html, not stored here.
-// Burmese Food: 61 entries. Edit this list only to add/remove entries.
+// Burmese Food: 62 entries. Edit this list only to add/remove entries.
 window.WHOAMI_ENTRIES = [
  {
   "id": "famous-harry-potter",
@@ -1865,6 +1865,15 @@ window.WHOAMI_ENTRIES = [
   "category": "burmese-words",
   "subcategory": "Traditional Snacks",
   "image": "https://image-cdn.whisk.com/image/upload/v1671126030/v3/user-recipes/fdc4bec83daf0cc4f5e494565c3e03b9.jpg",
+  "status": "confirmed"
+ },
+ {
+  "id": "burmese-food-62",
+  "name": "ထမနဲ",
+  "nameMm": "ထမနဲ",
+  "category": "burmese-words",
+  "subcategory": "Traditional Snacks",
+  "image": "https://www.shwethittee.com/hubfs/Home%20Page/Myanmar%20Htamane.webp",
   "status": "confirmed"
  },
  {

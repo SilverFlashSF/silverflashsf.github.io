@@ -1446,8 +1446,8 @@ window.WHOAMI_ENTRIES = [
  },
  {
   "id": "burmese-food-3",
-  "name": "ကြာဆံသုပ်",
-  "nameMm": "ကြာဆံသုပ်",
+  "name": "ကြာဇံသုပ်",
+  "nameMm": "ကြာဇံသုပ်",
   "category": "burmese-words",
   "subcategory": "Salads",
   "image": "https://i.pinimg.com/originals/ac/23/a7/ac23a7a6c8f2cfdf5aa5c1e8020ee377.png",
@@ -1536,8 +1536,8 @@ window.WHOAMI_ENTRIES = [
  },
  {
   "id": "burmese-food-13",
-  "name": "ကြာဆံချက်",
-  "nameMm": "ကြာဆံချက်",
+  "name": "ကြာဇံချက်",
+  "nameMm": "ကြာဇံချက်",
   "category": "burmese-words",
   "subcategory": "Soups & Noodles",
   "image": "https://images.hive.blog/768x0/https://images.ecency.com/DQmNdjMCQLSe2a7HVpLpUD7KYD6u8q9qdfGyo3L5fd4jsKG/photo1661734182_2_.jpeg",

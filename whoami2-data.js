@@ -1706,6 +1706,15 @@ window.WHOAMI_ENTRIES = [
   "status": "confirmed"
  },
  {
+  "id": "burmese-food-62",
+  "name": "ထမနဲ",
+  "nameMm": "ထမနဲ",
+  "category": "burmese-words",
+  "subcategory": "Rice & Sticky Rice",
+  "image": "https://www.shwethittee.com/hubfs/Home%20Page/Myanmar%20Htamane.webp",
+  "status": "confirmed"
+ },
+ {
   "id": "burmese-food-32",
   "name": "မုန့်ပျားသလက်",
   "nameMm": "မုန့်ပျားသလက်",
@@ -1865,15 +1874,6 @@ window.WHOAMI_ENTRIES = [
   "category": "burmese-words",
   "subcategory": "Traditional Snacks",
   "image": "https://image-cdn.whisk.com/image/upload/v1671126030/v3/user-recipes/fdc4bec83daf0cc4f5e494565c3e03b9.jpg",
-  "status": "confirmed"
- },
- {
-  "id": "burmese-food-62",
-  "name": "ထမနဲ",
-  "nameMm": "ထမနဲ",
-  "category": "burmese-words",
-  "subcategory": "Traditional Snacks",
-  "image": "https://www.shwethittee.com/hubfs/Home%20Page/Myanmar%20Htamane.webp",
   "status": "confirmed"
  },
  {

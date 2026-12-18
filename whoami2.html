@@ -17,7 +17,16 @@
     background: radial-gradient(1200px 700px at 50% -10%, #14604a 0%, #0b3d2e 55%, #072a20 100%);
     color:#fffaf0; min-height:100dvh; overflow-x:hidden;
   }
-  .mm { font-family:'Noto Sans Myanmar','Rubik',sans-serif; }
+  .mm { font-family:'Courier New',Courier,'Noto Sans Myanmar',monospace; }
+  body.lang-my .cat .name, body.lang-my .chip, body.lang-my #ready-title,
+  body.lang-my #card-sub, body.lang-my .seg-label {
+    font-family:'Courier New',Courier,'Noto Sans Myanmar',monospace; }
+  body.lang-my .cat .name { font-size:16.5px; line-height:1.35; }
+  body.lang-my .chip { font-size:12.5px; padding:7px 12px; }
+  body.lang-my .ready-card h2 { font-size:24px; }
+  body.lang-my #card-sub { font-size:12px; letter-spacing:.4px; }
+  #card-name.mm { font-size:clamp(25px,6.2vw,46px); line-height:1.3; }
+  body.lang-my #flash .word { font-size:clamp(25px,6.5vw,46px); }
   #snow { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
   #snow span { position:absolute; top:-4vh; color:#fff; opacity:.75; animation:fall linear infinite; }
   @keyframes fall { to { transform:translateY(112vh) translateX(4vw) rotate(300deg); } }
@@ -271,7 +280,7 @@
   </div>
 </div>
 
-<footer>🎅 <span data-i18n="footer">Who Am I? · Christmas Event 2026</span> · <a href="index.html">amhantone.me</a> · v8</footer>
+<footer>🎅 <span data-i18n="footer">Who Am I? · Christmas Event 2026</span> · <a href="index.html">amhantone.me</a> · v9</footer>
 
 <script src="whoami2-data.js?v=8"></script>
 <script>
@@ -451,6 +460,7 @@
     });
   }
   function applyLang() {
+    document.body.classList.toggle("lang-my", lang === "my");
     document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
     $("lang-btn").textContent = lang === "en" ? "🌐 MM" : "🌐 EN";
     renderCats();

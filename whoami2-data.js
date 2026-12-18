@@ -1644,11 +1644,11 @@ window.WHOAMI_ENTRIES = [
  },
  {
   "id": "burmese-food-25",
-  "name": "ပဲပြုတ်ထမင်းဆီဆမ်း",
-  "nameMm": "ပဲပြုတ်ထမင်းဆီဆမ်း",
+  "name": "ပဲပြုတ်ထမင်း",
+  "nameMm": "ပဲပြုတ်ထမင်း",
   "category": "burmese-words",
   "subcategory": "Rice & Sticky Rice",
-  "image": "https://v3b.fal.media/files/b/0a940120/XMC5yV3sxOCaejIQ6XSyo_xq6YXZhy.png",
+  "image": "images/pe-byoke-htamin.svg",
   "status": "confirmed"
  },
  {
@@ -1945,7 +1945,7 @@ window.WHOAMI_ENTRIES = [
   "nameMm": "ဟာလဝါ",
   "category": "burmese-words",
   "subcategory": "Desserts",
-  "image": "https://clubrangoon.com.hk/wp-content/uploads/2025/04/burmese-nougat-halwa-variation-recipe-1745580534.jpg",
+  "image": "images/halawa.svg",
   "status": "confirmed"
  },
  {
